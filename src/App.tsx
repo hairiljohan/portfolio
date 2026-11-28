@@ -2,6 +2,7 @@ import { InViewTitle } from "./components/arc/in-view-title/in-view-title";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/Hero";
+import BrandCarousel from "./components/BrandCarousel";
 import ProjectPreview from "./components/projects/ProjectPreview";
 import ProjectCarousel from "./components/projects/ProjectCarousel";
 import { PROJECTS } from "./data/projects";
@@ -10,6 +11,7 @@ import { HOBBIES } from "./data/hobbies";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 import styles from "./components/Home.module.css";
+
 export default function App() {
   useEffect(() => {
     // WebKit can restore a hash URL before React has mounted its target.
@@ -36,6 +38,7 @@ export default function App() {
       <Header home />
       <main id="main">
         <Hero />
+        <BrandCarousel />
         <section
           id="about"
           className={`container section ${styles.about}`}
