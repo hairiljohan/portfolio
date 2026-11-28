@@ -10,7 +10,9 @@ const brands = [
   { name: "Vercel", file: "vercel.svg", width: 122, mono: true },
   { name: "Microsoft", file: "microsoft.png", width: 130 },
   { name: "Apple", file: "apple.svg", width: 29, mono: true },
+  { name: "Logitech", file: "logitech.svg", width: 110 },
   { name: "Amazon", file: "amazon.png", width: 104, darkFile: "amazon-dark.svg" },
+  { name: "Coca-Cola", file: "coca-cola.svg", width: 109 },
   { name: "IKEA", file: "ikea.svg", width: 92 },
 ];
 
