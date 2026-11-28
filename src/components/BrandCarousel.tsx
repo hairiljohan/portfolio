@@ -17,7 +17,9 @@ const brands = [
 export default function BrandCarousel() {
   return (
     <section className={`container ${styles.carousel}`} aria-labelledby="brands-title" aria-roledescription="carousel">
-      <h2 className={styles.heading} id="brands-title">User of</h2>
+      <h2 className={styles.heading} id="brands-title">
+        <span>an <em>avid</em> user of</span>
+      </h2>
       <div className={styles.viewport} tabIndex={0} role="group" aria-label="Brand logos">
         <div className={styles.track}>
           {[false, true].map((duplicate) => (
