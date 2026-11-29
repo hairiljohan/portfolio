@@ -33,7 +33,7 @@
 .track li {
   display: grid;
   place-items: center;
-  padding-inline: calc(clamp(1.125rem, 2vw, 1.75rem) + 0.625rem);
+  padding-inline: calc(clamp(1.125rem, 2vw, 1.75rem) + 0.875rem);
   height: 4rem;
   margin: 0;
 }
