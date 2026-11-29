@@ -23,7 +23,7 @@ export default function BrandCarousel() {
   return (
     <section className={`container ${styles.carousel}`} aria-labelledby="brands-title" aria-roledescription="carousel">
       <h2 className={styles.heading} id="brands-title">
-        <span>An <em>avid</em> user of products made by</span>
+        <span>An <em>avid</em> user of <u>products</u> made by</span>
       </h2>
       <div className={styles.viewport} tabIndex={0} role="group" aria-label="Brand logos">
         <div className={styles.track}>
