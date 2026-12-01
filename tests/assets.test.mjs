@@ -39,3 +39,17 @@ test("project images are WebP", () => {
   assert.ok(images.length > 20);
   assert.deepEqual(images.filter((file) => !file.endsWith(".webp")), []);
 });
+
+// The build step that keeps Finder metadata out of dist/ (PERF-06).
+test("the build strips .DS_Store files at any depth", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, existsSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { stripDsStore } = await import("../scripts/strip-ds-store.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "dist-"));
+  mkdirSync(join(dir, "assets/nested"), { recursive: true });
+  for (const file of [".DS_Store", "assets/nested/.DS_Store", "index.html"]) writeFileSync(join(dir, file), "x");
+  assert.equal(stripDsStore(dir).length, 2);
+  assert.equal(existsSync(join(dir, "assets/nested/.DS_Store")), false);
+  assert.equal(existsSync(join(dir, "index.html")), true);
+});

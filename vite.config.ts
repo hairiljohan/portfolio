@@ -1,5 +1,5 @@
 import path from "path";
-import { readdirSync, rmSync } from "fs";
+import { stripDsStore } from "./scripts/strip-ds-store.mjs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -20,9 +20,7 @@ export default defineConfig(() => {
         name: "strip-ds-store",
         apply: "build",
         closeBundle() {
-          const outDir = path.resolve(__dirname, "dist");
-          for (const file of readdirSync(outDir, { recursive: true }) as string[])
-            if (path.basename(file) === ".DS_Store") rmSync(path.join(outDir, file));
+          stripDsStore(path.resolve(__dirname, "dist"));
         },
       },
     ],
