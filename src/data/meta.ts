@@ -25,7 +25,7 @@ const SITE_URL = (() => {
   return withProtocol.replace(/\/+$/, "");
 })();
 
-const SOCIAL_IMAGE = `${SITE_URL}/social-card.png`;
+const SOCIAL_IMAGE = `${SITE_URL}/social-card-light.png`;
 const SOCIAL_IMAGE_ALT =
   "A finely textured off-white and navy gradient for Hairil Johan's portfolio";
 const SOCIAL_IMAGE_WIDTH = "1200";
