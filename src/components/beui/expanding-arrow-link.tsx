@@ -47,6 +47,16 @@ function DottedChevron({ className }: { className?: string }) {
   );
 }
 
+/** Resting icon: the same chevron drawn solid. Five dots alone in a tile read
+ *  as a loading spinner; the dotted trail still plays on hover and focus. */
+function SolidChevron({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 28" fill="none" aria-hidden="true" className={className}>
+      <path d="M4 4 L16 14 L4 24" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export const ExpandingArrowLink = forwardRef<
   HTMLAnchorElement,
   ExpandingArrowLinkProps
@@ -124,7 +134,7 @@ export const ExpandingArrowLink = forwardRef<
           transition={{ duration: reduce ? 0 : 0.1, ease: EASE_OUT }}
           className={styles.single}
         >
-          <DottedChevron className={styles.chevron} />
+          <SolidChevron className={styles.chevron} />
         </m.span>
 
         <span className={styles.trail}>

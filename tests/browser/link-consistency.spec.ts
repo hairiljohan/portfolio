@@ -35,3 +35,13 @@ test("links that open a new tab say so", async ({ page }) => {
       await expect(link, route).toHaveAccessibleName(/\(opens in a new tab\)$/);
   }
 });
+
+// At rest the hero CTA shows a solid chevron; a lone tile of dots read as
+// a loading spinner. The dotted trail is kept for hover/focus (VIS-04).
+test("the hero CTA's resting icon is a solid chevron", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.locator("#hero").getByRole("link", { name: "View projects" });
+  const resting = cta.locator("svg").first();
+  await expect(resting.locator("path")).toHaveCount(1);
+  await expect(resting.locator("circle")).toHaveCount(0);
+});

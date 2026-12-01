@@ -66,3 +66,7 @@ label and icon. Existing easing, hover and utility helpers are reused.
 ## Lazy-loaded Motion features
 
 Components use Motion's slim `m` API instead of `motion` so the animation features can load in their own chunk after first paint (`src/motion-features.ts`, wired up by `<LazyMotion strict>` in `src/mountPage.tsx`). When updating from upstream, rename `motion.<tag>` to `m.<tag>` and import `m` from `motion/react`; strict mode throws if a full `motion` component slips back in.
+
+## Resting icon
+
+The Expanding Arrow link shows a solid chevron at rest (five dots alone in a tile read as a loading spinner); the dotted chevron trail still plays on hover and focus.
