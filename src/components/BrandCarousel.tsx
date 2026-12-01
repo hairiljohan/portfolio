@@ -30,7 +30,7 @@ export default function BrandCarousel() {
   // control, and the strip itself needs no focus.
   const reduceMotion = useReducedMotion();
   return (
-    <section className={`container ${styles.carousel}`} aria-labelledby="brands-title" aria-roledescription="carousel">
+    <section className={`container ${styles.carousel}`} aria-labelledby="brands-title">
       <div className={styles.header}>
         <h2 className={styles.heading} id="brands-title">
           <span>An <em>avid</em> user of <strong className={styles.emphasis}>products</strong> made by</span>

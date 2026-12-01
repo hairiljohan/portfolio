@@ -43,3 +43,10 @@ test("no non-link text is underlined like a link", async ({ page }) => {
       .map((el) => el.textContent?.trim()));
   expect(underlined).toEqual([]);
 });
+
+// The ARIA "carousel" role description promises slide controls; the logo
+// strip is a marquee with only a pause toggle (A11Y-07).
+test("the logo strip is not announced as a carousel", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("section[aria-labelledby='brands-title']")).not.toHaveAttribute("aria-roledescription");
+});
