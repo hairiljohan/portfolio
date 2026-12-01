@@ -21,7 +21,7 @@
   --color-signal: #ffcf70;
 
   /* Type scale. Display headings keep their own fluid clamp() sizes. */
-  --text-2xs: 0.75rem; /* 12px */
+  /* No smaller size: 13px is the minimum for readable text on phones. */
   --text-xs: 0.8125rem; /* 13px */
   --text-sm: 0.875rem; /* 14px */
   --text-ui: 0.9375rem; /* 15px */
