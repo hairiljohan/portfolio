@@ -33,3 +33,12 @@ test("every page preloads the regular Inter weight", () => {
     assert.match(html, /<link rel="preload" as="font" type="font\/woff2" href="\/node_modules\/@fontsource\/inter\/files\/inter-latin-400-normal\.woff2" crossorigin \/>/, page);
   }
 });
+
+// Each project previews with its own card (scripts/generate-social-cards.mjs),
+// so shared links aren't indistinguishable (PERF-01).
+test("every page has its own preview image", () => {
+  const images = pages.map((page) => content(readFileSync(new URL(`${page}.html`, root), "utf8"), "property", "og:image"));
+  assert.equal(new Set(images).size, pages.length);
+  for (const page of pages.filter((page) => page !== "index"))
+    assert.equal(content(readFileSync(new URL(`${page}.html`, root), "utf8"), "property", "og:image"), `https://hairiljohan.me/social/${page}.jpg`);
+});
