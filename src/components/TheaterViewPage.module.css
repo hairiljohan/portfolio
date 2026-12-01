@@ -25,6 +25,7 @@
 }
 
 .videoFigure figcaption {
+  max-width: var(--measure);
   margin-top: var(--space-4);
   color: var(--color-text-muted);
   font-size: var(--text-sm);

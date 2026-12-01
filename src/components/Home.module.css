@@ -79,7 +79,7 @@
 }
 .list p {
   color: var(--color-text-muted);
-  max-width: 42rem;
+  max-width: var(--measure);
 }
 .interests {
   padding-top: var(--space-4);

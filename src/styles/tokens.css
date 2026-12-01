@@ -50,6 +50,9 @@
   --space-28: 7rem;
   --space-section: clamp(5rem, 10vw, 9rem);
 
+  /* Comfortable line length for body text (~60-80 characters). */
+  --measure: 68ch;
+
   --radius-sm: 6px;
   --radius-media: 12px;
   --radius-pill: 999px;

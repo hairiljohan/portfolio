@@ -1,6 +1,6 @@
 .demo { padding: clamp(1rem, 3vw, 2.5rem); margin-block: var(--space-4) var(--space-12); border: 1px solid var(--color-border); border-radius: var(--radius-media); background: var(--color-surface); }
 .heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; max-width: 32rem; }
-.heading p { margin-top: var(--space-4); max-width: 44rem; color: var(--color-text-muted); }
+.heading p { margin-top: var(--space-4); max-width: var(--measure); color: var(--color-text-muted); }
 .controls { border: 0; padding: 0; margin: var(--space-8) 0 var(--space-4); }
 .controls legend { font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-3); }
 .options { display: flex; gap: var(--space-3); }
@@ -21,7 +21,7 @@
 .arrow { width: 20px; color: var(--color-text-muted); }
 .meter { height: 8px; border-radius: var(--radius-sm); background: var(--color-border); overflow: hidden; margin-bottom: var(--space-6); }
 .meter div { height: 100%; background: var(--color-text); border-radius: inherit; transition: width var(--duration-medium) ease; }
-.result > p { min-height: 3.5rem; max-width: 48rem; }
-.note { margin-top: var(--space-6); max-width: 48rem; }
+.result > p { min-height: 3.5rem; max-width: var(--measure); }
+.note { margin-top: var(--space-6); max-width: var(--measure); }
 @media (max-width: 600px) { .flow { grid-template-columns: 1fr; gap: var(--space-5); } .arrow { justify-self: center; transform: rotate(90deg); } }
 @media (prefers-reduced-motion: reduce) { .meter div { transition: none; } }

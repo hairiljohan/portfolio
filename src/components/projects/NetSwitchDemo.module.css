@@ -6,7 +6,7 @@
   background: var(--color-surface);
 }
 .heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; max-width: 32rem; }
-.heading p { color: var(--color-text-muted); max-width: 42rem; margin-top: var(--space-4); }
+.heading p { color: var(--color-text-muted); max-width: var(--measure); margin-top: var(--space-4); }
 .scenarios { border: 0; padding: 0; margin: var(--space-8) 0 var(--space-5); min-width: 0; }
 .scenarios legend { font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-3); }
 .options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -27,8 +27,8 @@
 .outputs { display: grid; gap: var(--space-5); margin: 0; padding-left: var(--space-6); border-left: 1px solid var(--color-border); }
 .outputs dt { color: var(--color-text-muted); font-size: var(--text-xs); margin-bottom: var(--space-1); }
 .outputs dd { margin: 0; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; letter-spacing: -0.025em; }
-.explanation { padding-top: var(--space-5); border-top: 1px solid var(--color-border); min-height: 5rem; max-width: 52rem; }
-.note { color: var(--color-text-muted); font-size: var(--text-2xs); margin-top: var(--space-5); max-width: 48rem; line-height: 1.7; }
+.explanation { padding-top: var(--space-5); border-top: 1px solid var(--color-border); min-height: 5rem; max-width: var(--measure); }
+.note { color: var(--color-text-muted); font-size: var(--text-2xs); margin-top: var(--space-5); max-width: var(--measure); line-height: 1.7; }
 @keyframes arrive { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) {
   .options { display: grid; grid-template-columns: 1fr 1fr; }

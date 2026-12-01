@@ -21,7 +21,7 @@
   font-size: clamp(1.125rem, 2vw, 1.4rem);
   color: var(--color-text-muted);
   line-height: 1.65;
-  max-width: 48rem;
+  max-width: var(--measure);
   margin-block: var(--space-7);
 }
 .figure {
@@ -51,7 +51,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   margin-top: var(--space-4);
-  max-width: 48rem;
+  max-width: var(--measure);
   line-height: 1.7;
 }
 .content {
@@ -70,6 +70,7 @@
 }
 .prose {
   min-width: 0;
+  max-width: var(--measure);
   color: var(--color-text-muted);
   font-size: var(--text-md);
 }
