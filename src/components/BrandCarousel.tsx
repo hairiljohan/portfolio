@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { Pause, Play } from "lucide-react";
+import { Button } from "./arc/button/button";
 import styles from "./BrandCarousel.module.css";
 
 // GitHub's lockup comes from brand.github.com/foundations/logo. The colour
@@ -20,13 +24,29 @@ const brands = [
 ];
 
 export default function BrandCarousel() {
+  const [paused, setPaused] = useState(false);
+  // Reduced motion turns the strip into a static, scrollable row; keyboard
+  // users need a tab stop to scroll it. Otherwise the pause button is the
+  // control, and the strip itself needs no focus.
+  const reduceMotion = useReducedMotion();
   return (
     <section className={`container ${styles.carousel}`} aria-labelledby="brands-title" aria-roledescription="carousel">
-      <h2 className={styles.heading} id="brands-title">
-        <span>An <em>avid</em> user of <u>products</u> made by</span>
-      </h2>
-      <div className={styles.viewport} tabIndex={0} role="group" aria-label="Brand logos">
-        <div className={styles.track}>
+      <div className={styles.header}>
+        <h2 className={styles.heading} id="brands-title">
+          <span>An <em>avid</em> user of <u>products</u> made by</span>
+        </h2>
+        {!reduceMotion && (
+          <div className="arc-controls">
+            <Button type="button" variant="ghost" size="sm" className={styles.toggle}
+              aria-label={paused ? "Play logo animation" : "Pause logo animation"} aria-pressed={paused}
+              onClick={() => setPaused((value) => !value)}>
+              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </Button>
+          </div>
+        )}
+      </div>
+      <div className={styles.viewport} tabIndex={reduceMotion ? 0 : undefined} role="group" aria-label="Brand logos">
+        <div className={styles.track} data-paused={paused || undefined}>
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} role="list" aria-hidden={duplicate || undefined}>
               {brands.map(({ name, file, width, mono, darkFile, darkMask }) => (

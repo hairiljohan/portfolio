@@ -1,6 +1,17 @@
 .carousel {
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+.toggle {
+  width: 44px;
+  padding: 0 !important;
+  color: var(--color-text-muted);
+}
 .heading {
   display: grid;
   align-items: center;
@@ -55,15 +66,8 @@
 :global(.dark) .darkOnly {
   display: block;
 }
-.viewport:focus-visible {
-  overflow-x: auto;
-  mask-image: none;
-}
-.viewport:focus-visible .track {
-  animation: none;
-}
-.viewport:focus-visible ul[aria-hidden="true"] {
-  display: none;
+.track[data-paused] {
+  animation-play-state: paused;
 }
 @media (hover: hover) and (pointer: fine) {
   .viewport:hover .track {
