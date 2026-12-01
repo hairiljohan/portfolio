@@ -42,7 +42,17 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     })).toBeLessThanOrEqual(4);
     const headerBottom = await page.getByRole("banner").evaluate(header => header.getBoundingClientRect().bottom);
     expect(await showcase.evaluate(section => section.getBoundingClientRect().top)).toBeGreaterThanOrEqual(headerBottom);
-    const position = await page.evaluate(() => scrollY);
+    // WebKit can settle a smooth anchor scroll by a few pixels after reaching
+    // the target; record the position once scrolling has actually stopped.
+    const position = await page.evaluate(() => new Promise<number>((resolve) => {
+      let last = scrollY;
+      let still = 0;
+      const timer = setInterval(() => {
+        still = scrollY === last ? still + 1 : 0;
+        last = scrollY;
+        if (still >= 8) { clearInterval(timer); resolve(scrollY); }
+      }, 50);
+    }));
     // Use the visible sticky trigger's coordinates; locator.click's automatic
     // scrollIntoView itself moves this sticky header in browser automation.
     const box = await trigger.boundingBox();
