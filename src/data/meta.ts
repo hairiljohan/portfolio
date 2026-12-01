@@ -47,7 +47,8 @@ export const META: Record<
   | "logit"
   | "repoWatch"
   | "theaterView"
-  | "netSwitch",
+  | "netSwitch"
+  | "notFound",
   MetaEntry
 > = {
   home: {
@@ -96,6 +97,13 @@ export const META: Record<
     description:
       "TheaterView automates YouTube theater mode, highest non-Premium quality, and the Public filter on channel Videos tabs.",
     url: `${SITE_URL}/theaterview.html`,
+    ...SHARED_META,
+  },
+  notFound: {
+    title: "Page not found - Hairil Johan",
+    description:
+      "This page doesn't exist. Find Hairil Johan's projects from the home page.",
+    url: SITE_URL,
     ...SHARED_META,
   },
   netSwitch: {

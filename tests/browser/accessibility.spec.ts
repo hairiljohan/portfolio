@@ -12,6 +12,7 @@ for (const theme of ["light", "dark"] as const)
       "/tabula.html",
       "/logit.html",
       "/repowatch.html",
+      "/404.html",
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })

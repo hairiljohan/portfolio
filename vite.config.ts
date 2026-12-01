@@ -4,6 +4,9 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(() => {
   return {
+    // Multi-page app: unknown URLs 404 in dev and preview, like production,
+    // instead of silently serving the home page.
+    appType: "mpa" as const,
     server: {
       port: 3000,
       host: "0.0.0.0",
@@ -21,6 +24,7 @@ export default defineConfig(() => {
           tabula: path.resolve(__dirname, "tabula.html"),
           theaterView: path.resolve(__dirname, "theaterview.html"),
           netSwitch: path.resolve(__dirname, "netswitch.html"),
+          notFound: path.resolve(__dirname, "404.html"),
         },
         output: {
           manualChunks: {

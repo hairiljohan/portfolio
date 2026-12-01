@@ -1,0 +1,27 @@
+.page {
+  padding-block: var(--space-section);
+  min-height: 60vh;
+}
+.code {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-5);
+}
+.page h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.08;
+  max-width: 40rem;
+}
+.lead {
+  margin-top: var(--space-6);
+  max-width: 36rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
