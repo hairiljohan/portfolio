@@ -28,7 +28,11 @@ The audit screenshots were kept in a temporary session folder that has since bee
 
 ## Implementation status (1 December 2026)
 
-All 29 findings are fixed on `portfolio-redesign`, one commit per finding. Each commit passed unit tests, lint, typecheck, the production build, and the full Playwright suite in Chromium and WebKit before it was pushed. The suite grew from 142 to 232 browser tests plus 11 unit tests, covering the regression tests proposed in section 8.
+28 of 29 findings are fully fixed on `portfolio-redesign`, and PERF-03 is partly fixed by choice (see its row). Each change is its own commit, and each passed unit tests, lint, typecheck, the production build and the full Playwright suite in Chromium and WebKit before it was pushed.
+
+A first pass claimed all 29 were fixed. An independent re-check, which re-ran the audit's measurements against the current code, showed that overstated three findings (SYS-01, PERF-01, PERF-04) and that two proposed tests were missing. Those gaps are now closed; where a finding needed a second commit, both are listed. The suite now has 240 browser tests (up from 142) and 16 unit tests.
+
+Re-measured on the production build (slow 4G, 4× CPU, 390 px phone): layout shift is 0.000 on every project page (was 0.080–0.116) and 0.001 on home (was 0.003). The shared JavaScript chunk is 112.7 KB gzip (was 135.5). axe reports zero violations on all 9 pages in both themes and both motion modes. Nothing overflows at 375–1920 px or at 200% zoom, and no target is under 44 px, no text is under 13 px, and no line is over 72 characters.
 
 | ID | Commit | Outcome |
 | --- | --- | --- |
@@ -36,17 +40,17 @@ All 29 findings are fixed on `portfolio-redesign`, one commit per finding. Each 
 | A11Y-02 | `323078e` | `--color-focus` token (`#f04b99` in dark); the chosen accent is unchanged |
 | A11Y-03 | `d69be79` | Gallery buttons are named by their visible text; the axe scan now includes `wcag21a`, `wcag22aa` and `best-practice` |
 | PERF-02 | `eb9fb8d` | Project figures reserve their box before load (image-driven CLS is now 0) |
-| PERF-01 | `02adb7b` | Your 1200 × 630 cards (from `b12cb0a`) re-encoded from ~750 KB PNG to 69–81 KB JPEG |
-| SYS-01 | `87fec5b` | Type, spacing, radius, motion and media-colour tokens; near-duplicate values snapped by at most 1.6 px; guard tests block new literals |
-| CMP-01 | `e9ba623` | ↗ only on off-site links; one hover rule per link family; LinkedIn/GitHub are peer buttons; shared `.tag-list` |
+| PERF-01 | `02adb7b`, `56960f5` | Your 1200 × 630 cards (from `b12cb0a`) re-encoded from ~750 KB PNG to 69–81 KB JPEG. Each project page now has its own card (32–82 KB), rendered by `scripts/generate-social-cards.mjs` from its cover art; the home page keeps yours |
+| SYS-01 | `87fec5b`, `26f6b62` | Type, spacing, radius, motion, scrim, shadow and media-colour tokens across all CSS, including vendored Arc/beUI (exact values; near-duplicates snapped by at most 1.6 px). The first pass missed four animation durations and the vendored files. Guard tests now cover colours, type, rem spacing, radii and durations. Deliberately literal, and documented: pixel-tuned control geometry in the segmented control, arrow link and folder; vendored timings coupled to JS constants; and `#000` in alpha masks |
+| CMP-01 | `e9ba623` | ↗ only on off-site links; one hover rule per link family; LinkedIn/GitHub are peer buttons; shared `.tag-list`. The hero CTA keeps its distinct beUI style, because PLAN.md records it as your choice (only its icon changed, in VIS-04) |
 | CMP-02 | `6a76718` | "products" emphasised by weight and colour instead of an underline. **This replaces the underline you added in `756f223`.** Restore it if you prefer it |
 | A11Y-04 | `102bfc5` | New-tab links include visually hidden "(opens in a new tab)" text |
 | A11Y-05 | `71e59b5` | Invisible 44 px hit areas on small text links, with no layout change |
 | PERF-05 | `418c68c` | Demos re-encoded at 1080p (4.6 → 2.0 MB, 10.5 → 3.5 MB) with WebP posters |
-| PERF-04 | `ee5d641` | `scripts/generate-responsive-images.mjs` (uses the `cwebp` CLI) writes 800w/1600w variants and a manifest; `srcset`/`sizes` on every project image |
+| PERF-04 | `ee5d641`, `233e0a9` | `scripts/generate-responsive-images.mjs` (uses the `cwebp` CLI) writes 800w/1600w variants and a manifest; `srcset`/`sizes` on every project image. TheaterView's PNG screenshots, which the WebP-only pipeline had skipped, are now WebP (128 → 17 KB each); a test keeps every project image WebP |
 | IA-01 | `78b7f6b` | `404.html` entry with the site header and navigation; Vite `appType: "mpa"` so dev and preview return 404 for unknown URLs |
 | SEO-01 | `c4a6354` | Static HTML heads are the single metadata source (`name="twitter:*"`); the runtime meta layer was removed |
-| PERF-03 | `259fee9` | `LazyMotion` + `m`: shared chunk 132.5 → 112.6 KB gzip, with features loaded in parallel. Build-time prerendering was not done, because of hydration risk in the vendored animation components |
+| PERF-03 | `259fee9` | **Partly fixed, by choice.** Option (a): `LazyMotion` + `m` takes the shared chunk from 132.5 to 112.6 KB gzip, with features loaded in parallel. Option (b), build-time prerendering, was assessed and deferred. About 12 components render from browser-only state (reduced motion, storage, the theme class). The beUI `TextReveal` hero name would server-render at opacity 0. Dark-theme visitors would download each theme-aware image twice unless `ProjectImage` moves to `<picture>`. That's a multi-hour change with behaviour tradeoffs, for roughly 1 s faster first paint on slow mobile only. Pages still render on the client: first paint is 1.2–1.4 s on slow 4G |
 | RESP-01 | `5eb52c3` | Phone-only "Featured work" row under the hero. Your section order is unchanged, and desktop is unaffected |
 | VIS-01 | `1e9979d` | "Selected projects" uses the standard h2 size and intro layout |
 | VIS-02 | `b78c4f3` | `--measure: 68ch` on prose, demo text and captions |
@@ -57,16 +61,23 @@ All 29 findings are fixed on `portfolio-redesign`, one commit per finding. Each 
 | MOT-01 | `9d282cc` | Removed the 250 ms reveal lead-in; your tuned trigger position and fade are unchanged |
 | CODE-01 | `d47e6aa` | Arc Button base rule wrapped in `:where()`, so overrides no longer need `!important`; guard test added |
 | CODE-02 | `195d09c` | Shared `src/theme.ts` rule. **This fixed a real divergence:** for an unrecognised stored value, the pre-paint script chose light while the hook followed the system. Images now share one class observer |
-| PERF-06 | `00a802d` | **Correction:** git already ignores `.DS_Store`, so Vercel's git-based deploys never contained them. Only a local `dist/` did. The build now strips them anyway |
+| PERF-06 | `00a802d`, `9b58c98` | **Correction:** git already ignores `.DS_Store`, so Vercel's git-based deploys never contained them. Only a local `dist/` did. The build now strips them anyway, with a unit test |
 | PERF-07 | `39088b3` | The regular Inter weight is preloaded on every page, using the same hashed file as the CSS |
 | VIS-04 | `034401d` | Solid chevron at rest on the hero CTA; the dotted trail still plays on hover and focus |
 | VIS-05 | `be89a00` | 64 px phone header (desktop stays at 100 px) |
+
+Found during the re-check (not in the original audit):
+
+| Issue | Commit | Outcome |
+| --- | --- | --- |
+| Demo radios had no focus ring in Safari | `881e52d` | WebKit doesn't match `:focus-visible` on a radio moved with arrow keys, so the NetSwitch and DockSense scenario options had no visible focus (WCAG 2.4.7). A small input-modality tracker (`data-input` on `<html>`) rings focused radios while the keyboard is in use, with no ring after mouse clicks. Tested in WebKit |
+| Proposed regression tests missing | `9b58c98` | Added the axe scan with motion on (after scrolling to the bottom) and the `.DS_Store` build-step test. Two other proposals are covered by equivalents: label-in-name by the axe scan, and mobile order by the Featured work test |
 
 Test-only fixes made along the way:
 - `d4b524c`: the image-loading test hung on the hidden dark-only Amazon logo. This failure predated the audit fixes.
 - `b8e8aa5`: the menu scroll-restore test sampled the scroll position while WebKit was still settling a smooth anchor scroll.
 
-Still not verified: real iOS Safari, real screen readers, and the hosted Vercel 404 and compression behaviour. Appendix A (content) is unchanged and out of scope.
+Still not verified: real iOS Safari, real screen readers, and the hosted Vercel 404 and compression behaviour. Not done: build-time prerendering (PERF-03 option b), a `SiteLink` component (section 6; the same rules live in shared CSS classes instead), and generated video posters (they were made by hand with ffmpeg). Appendix A (content) is unchanged and out of scope.
 
 ---
 
