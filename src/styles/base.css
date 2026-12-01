@@ -26,7 +26,10 @@ select {
 button {
   cursor: pointer;
 }
-:focus-visible {
+:focus-visible,
+/* WebKit doesn't match :focus-visible on radios moved with the arrow keys;
+   ring any focused radio while the keyboard is in use (inputModality.ts). */
+:root[data-input="keyboard"] input[type="radio"]:focus {
   outline: 2px solid var(--color-focus);
   outline-offset: 5px;
 }

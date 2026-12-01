@@ -12,7 +12,7 @@
 .options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .option { display: flex; gap: var(--space-2); align-items: center; position: relative; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-sm); cursor: pointer; background: var(--color-background); transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast); }
 .option:has(input:checked) { background: var(--color-text); color: var(--color-background); border-color: var(--color-text); }
-.option:has(input:focus-visible) { outline: 2px solid var(--color-text); outline-offset: 4px; }
+.option:has(input:focus-visible), :global([data-input="keyboard"]) .option:has(input:focus) { outline: 2px solid var(--color-text); outline-offset: 4px; }
 .option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .option svg { flex-shrink: 0; }
 .toggles { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); font-size: var(--text-sm); }
