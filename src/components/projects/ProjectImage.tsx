@@ -1,4 +1,5 @@
-import { useSyncExternalStore, type CSSProperties, type ImgHTMLAttributes } from "react";
+import type { CSSProperties, ImgHTMLAttributes } from "react";
+import { useDarkClass } from "../../hooks/useDarkClass";
 import type { ProjectImage as ProjectImageData } from "../../types";
 import variants from "../../data/responsive-images.json";
 
@@ -15,27 +16,13 @@ export function srcSetFor(src: string) {
   ].join(", ");
 }
 
-// Follow the rendered site theme, including explicit overrides of the OS theme.
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  return () => observer.disconnect();
-}
-
-function getSnapshot() {
-  return document.documentElement.classList.contains("dark");
-}
-
 export default function ProjectImage({
   image,
   style,
   sizes = "100vw",
   ...props
 }: { image: ProjectImageData } & Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height">) {
-  const dark = useSyncExternalStore(subscribe, getSnapshot);
+  const dark = useDarkClass();
   const source = dark && image.dark ? image.dark : image;
   return (
     <img

@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
-export type ThemeMode = "light" | "dark" | "system";
+import { isDarkTheme, THEME_STORAGE_KEY, toThemeMode, type ThemeMode } from "../theme";
+export type { ThemeMode } from "../theme";
 function readTheme(): ThemeMode {
   try {
-    const value = localStorage.getItem("theme");
-    return value === "light" || value === "dark" ? value : "system";
+    return toThemeMode(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
     return "system";
   }
 }
 function applyTheme(mode: ThemeMode) {
-  const dark =
-    mode === "dark" ||
-    (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = isDarkTheme(mode, matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);
 }
 export function useTheme() {
@@ -21,7 +19,7 @@ export function useTheme() {
     const media = matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => applyTheme(mode);
     const onStorage = (event: StorageEvent) => {
-      if (event.key === "theme" || event.key === null) setMode(readTheme());
+      if (event.key === THEME_STORAGE_KEY || event.key === null) setMode(readTheme());
     };
     media.addEventListener("change", onChange);
     window.addEventListener("storage", onStorage);
@@ -34,7 +32,7 @@ export function useTheme() {
     mode,
     (next: ThemeMode) => {
       try {
-        localStorage.setItem("theme", next);
+        localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {
         /* Theme still works when storage is unavailable. */
       }

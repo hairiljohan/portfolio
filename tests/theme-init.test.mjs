@@ -42,3 +42,9 @@ test("blocked storage falls back to system without aborting initialization", () 
   assert.equal(resolveTheme(null, true, true), true);
   assert.equal(resolveTheme(null, false, true), false);
 });
+test("the pre-paint script and the React hook resolve every case the same way", async () => {
+  const { isDarkTheme, toThemeMode } = await import("../src/theme.ts");
+  for (const stored of [null, "system", "light", "dark", "", "Dark", "legacy-value"])
+    for (const dark of [false, true])
+      assert.equal(resolveTheme(stored, dark), isDarkTheme(toThemeMode(stored), dark), `stored=${stored} system dark=${dark}`);
+});
