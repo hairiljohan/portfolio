@@ -1,4 +1,4 @@
-import { useSyncExternalStore, type ImgHTMLAttributes } from "react";
+import { useSyncExternalStore, type CSSProperties, type ImgHTMLAttributes } from "react";
 import type { ProjectImage as ProjectImageData } from "../../types";
 
 // Follow the rendered site theme, including explicit overrides of the OS theme.
@@ -17,6 +17,7 @@ function getSnapshot() {
 
 export default function ProjectImage({
   image,
+  style,
   ...props
 }: { image: ProjectImageData } & Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height">) {
   const dark = useSyncExternalStore(subscribe, getSnapshot);
@@ -29,6 +30,14 @@ export default function ProjectImage({
       alt={image.alt}
       decoding="async"
       {...props}
+      // Expose the intrinsic size so layouts that override width/height can
+      // still reserve the box before the image loads (no layout shift).
+      style={{
+        "--img-ratio": `${source.width} / ${source.height}`,
+        "--img-width": `${source.width}px`,
+        aspectRatio: `${source.width} / ${source.height}`,
+        ...style,
+      } as CSSProperties}
     />
   );
 }

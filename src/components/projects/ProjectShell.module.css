@@ -51,7 +51,10 @@
 .image img {
   object-fit: contain;
   max-height: 680px;
-  width: auto;
+  /* Size from the data, not the loaded file, so the box is reserved before
+     the image arrives: fill the column, never upscale, and stay within the
+     680px height cap at the image's own ratio. */
+  width: min(100%, var(--img-width), calc(680px * var(--img-ratio)));
   height: auto;
   border-radius: 6px;
   box-shadow: var(--shadow-media);
