@@ -35,7 +35,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: travel 52s linear infinite;
+  animation: travel var(--duration-marquee) linear infinite;
 }
 @keyframes travel {
   to { transform: translateX(-50%); }

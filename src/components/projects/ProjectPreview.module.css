@@ -134,9 +134,9 @@
 .signal { position: absolute; width: 1%; aspect-ratio: 1; background: var(--color-signal); opacity: 0; pointer-events: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-signal) 18%, transparent); }
 .pixelCover[data-project="netswitch"] { --signal-animation: homeSignal; }
 .pixelCover[data-project="docksense"] { --signal-animation: dockSignal; }
-.pixelCover:focus-within .signal { animation: var(--signal-animation) 1100ms steps(18, end) 1; }
+.pixelCover:focus-within .signal { animation: var(--signal-animation) var(--duration-signal) steps(18, end) 1; }
 @media (hover: hover) and (pointer: fine) {
-  .pixelCover:hover .signal { animation: var(--signal-animation) 1100ms steps(18, end) 1; }
+  .pixelCover:hover .signal { animation: var(--signal-animation) var(--duration-signal) steps(18, end) 1; }
 }
 @keyframes homeSignal {
   0% { left: 41%; top: 61%; opacity: 0; }

@@ -25,7 +25,7 @@
   mask: url("/paper-plane.svg?v=paper-plane") center / contain no-repeat;
 }
 .logoFlight {
-  animation: paper-plane-flight 760ms ease-in-out;
+  animation: paper-plane-flight var(--duration-flight) ease-in-out;
 }
 @keyframes paper-plane-flight {
   0% { transform: none; opacity: 1; }

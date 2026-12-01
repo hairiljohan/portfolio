@@ -52,7 +52,7 @@
     transition-property: --color-background, --color-surface,
       --color-surface-raised, --color-text, --color-text-muted,
       --color-border, --color-accent, --color-media, --color-media-feature;
-    transition-duration: 320ms;
+    transition-duration: var(--duration-medium);
     transition-timing-function: ease-in-out;
   }
 }

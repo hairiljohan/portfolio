@@ -7,7 +7,7 @@
   min-height: 56px;
   min-width: min(15rem, 100%);
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   background: var(--color-text);
   color: var(--color-background);
   text-decoration: none;
@@ -19,4 +19,4 @@
 .chevron { height: 28px; width: 20px; }
 .trail { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; padding-inline: 12px; }
 .arrow { display: inline-grid; place-items: center; }
-.label { position: relative; min-width: 0; margin-inline: 64px 18px; padding-block: 15px; font-size: .9375rem; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.label { position: relative; min-width: 0; margin-inline: 64px 18px; padding-block: 15px; font-size: var(--text-ui); font-weight: 500; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }

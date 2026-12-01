@@ -32,7 +32,9 @@
   --text-2xl: 1.4rem; /* 22.4px */
   --text-3xl: 1.6rem; /* 25.6px */
 
-  /* Spacing scale (4px base). */
+  /* Spacing scale (4px base). Pixel values that remain in vendored Arc/beUI
+     controls (segmented control, arrow link, folder) are tuned control
+     geometry, not layout rhythm, and stay literal. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -54,12 +56,24 @@
   --measure: 68ch;
 
   --radius-sm: 6px;
+  --radius-md: 8px;
   --radius-media: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
   --radius-pill: 999px;
   --shadow-media: 0 14px 44px -20px rgb(20 30 20 / 25%);
+  --shadow-sheet: 0 -12px 48px rgb(0 0 0 / 12%);
+  --color-scrim: rgb(0 0 0 / 38%);
 
   --duration-fast: 180ms;
   --duration-medium: 320ms;
+  /* One-off decorative animations: the header paper-plane flight and the
+     stepped signal on the pixel-art project covers. */
+  --duration-flight: 760ms;
+  --duration-signal: 1100ms;
+  /* One loop of the logo marquee. */
+  --duration-marquee: 52s;
   --ease-standard: ease;
 
   /* Breakpoint: CSS custom properties can't be used inside @media, so the
