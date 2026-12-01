@@ -24,3 +24,12 @@ test("every page declares each preview tag exactly once with the right attribute
     assert.equal(content(html, "property", "og:description"), content(html, "name", "description"), `${page}: descriptions agree`);
   }
 });
+
+// The body font is preloaded from each page's HTML so it downloads with the
+// CSS instead of after it; Vite rewrites the href to the same hashed file.
+test("every page preloads the regular Inter weight", () => {
+  for (const page of [...pages, "404"]) {
+    const html = readFileSync(new URL(`${page}.html`, root), "utf8");
+    assert.match(html, /<link rel="preload" as="font" type="font\/woff2" href="\/node_modules\/@fontsource\/inter\/files\/inter-latin-400-normal\.woff2" crossorigin \/>/, page);
+  }
+});
