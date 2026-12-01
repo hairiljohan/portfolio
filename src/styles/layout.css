@@ -50,6 +50,14 @@
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
+/* Pressed states: buttons settle down a pixel; text links dim while held. */
+.action-link:active {
+  transform: translateY(1px);
+}
+.text-link:active,
+.hit-area:active {
+  opacity: 0.7;
+}
 .action-link svg {
   width: 16px;
   height: 16px;
