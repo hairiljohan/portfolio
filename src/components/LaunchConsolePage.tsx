@@ -67,6 +67,7 @@ export default function LaunchConsolePage() {
             rel="noopener noreferrer"
           >
             Open full page
+            <span className="sr-only"> (opens in a new tab)</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>

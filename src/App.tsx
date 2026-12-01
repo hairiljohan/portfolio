@@ -131,6 +131,7 @@ export default function App() {
                 rel="noopener noreferrer"
               >
                 LinkedIn
+                <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <a
@@ -140,6 +141,7 @@ export default function App() {
                 rel="noopener noreferrer"
               >
                 GitHub
+                <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>

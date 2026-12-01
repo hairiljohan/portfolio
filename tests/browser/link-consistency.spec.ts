@@ -26,3 +26,12 @@ test("contact links are peer buttons and tags share one style", async ({ page })
   await page.goto("/");
   await expect(cardTags).toHaveClass(/tag-list/);
 });
+
+// Screen-reader users should know before a link opens a new tab (A11Y-04).
+test("links that open a new tab say so", async ({ page }) => {
+  for (const route of routes) {
+    await page.goto(route);
+    for (const link of await page.locator('a[target="_blank"]').all())
+      await expect(link, route).toHaveAccessibleName(/\(opens in a new tab\)$/);
+  }
+});
