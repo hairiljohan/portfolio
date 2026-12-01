@@ -12,7 +12,7 @@ test("LogIt showcase links to its own page", async ({ page }) => {
     await expect(img).toHaveAttribute("src", `/projects/logit/login-items${theme === "Dark" ? "-dark" : ""}.webp`);
     await img.scrollIntoViewIfNeeded();
     await img.evaluate((el: HTMLImageElement) => el.decode());
-    await page.getByRole("button", { name: "Open Blacklist and settings gallery", exact: true }).click();
+    await page.getByRole("button", { name: "Blacklist and settings 2 images Open gallery", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Blacklist and settings", exact: true });
     await expect(dialog.getByRole("img")).toHaveCount(2);
     for (const screenshot of await dialog.getByRole("img").all()) {

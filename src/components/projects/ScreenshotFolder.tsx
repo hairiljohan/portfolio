@@ -19,7 +19,9 @@ export default function ScreenshotFolder({
         stacked={stacked}
         description="Open gallery"
         itemLabel="image"
-        ariaLabel={`Open ${title} gallery`}
+        // No aria-label: the previews are aria-hidden, so the accessible name
+        // is exactly the visible "Title · N images · Open gallery" text, which
+        // voice-control users can speak (WCAG 2.5.3).
         previews={images.map((image, index) => ({
           id: `${index}-${image.src}`,
           content: (

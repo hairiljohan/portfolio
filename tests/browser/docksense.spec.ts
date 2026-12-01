@@ -43,7 +43,7 @@ test("DockSense media follows themes and setup screenshots are stacked", async (
     await page.getByRole("group", { name: "Color theme" }).getByRole("button", { name: theme, exact: true }).click();
     const suffix = theme === "Dark" ? "-dark" : "";
     await expect(page.locator("main img").first()).toHaveAttribute("src", `/projects/docksense/menu${suffix}.webp`);
-    const trigger = page.getByRole("button", { name: "Open USB setup gallery", exact: true });
+    const trigger = page.getByRole("button", { name: "USB setup 2 images Open gallery", exact: true });
     await trigger.scrollIntoViewIfNeeded();
     await trigger.click();
     const dialog = page.getByRole("dialog", { name: "USB setup", exact: true });

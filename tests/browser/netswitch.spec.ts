@@ -62,7 +62,7 @@ test("screenshots follow explicit and system themes across card, page, and galle
   const menu = page.getByRole("img", { name: /^NetSwitch menu showing/ });
   await expect(menu).toHaveAttribute("src", "/projects/netswitch/menu-dark.webp");
   await expect(menu).toHaveAttribute("width", "644");
-  await page.getByRole("button", { name: "Open Networks and Tailscale gallery" }).click();
+  await page.getByRole("button", { name: "Networks and Tailscale 2 images Open gallery" }).click();
   const dialog = page.getByRole("dialog", { name: "Networks and Tailscale", exact: true });
   for (const img of await dialog.getByRole("img").all()) {
     await expect(img).toHaveAttribute("src", /-dark.webp$/);
@@ -71,7 +71,7 @@ test("screenshots follow explicit and system themes across card, page, and galle
   await page.keyboard.press("Escape");
   await themes.getByRole("button", { name: "System", exact: true }).click();
   await expect(hero).toHaveAttribute("src", "/projects/netswitch/dns-profiles.webp");
-  await page.getByRole("button", { name: "Open Networks and Tailscale gallery" }).click();
+  await page.getByRole("button", { name: "Networks and Tailscale 2 images Open gallery" }).click();
   await page.emulateMedia({ colorScheme: "dark" });
   for (const img of await dialog.getByRole("img").all()) {
     await expect(img).toHaveAttribute("src", /-dark.webp$/);

@@ -59,7 +59,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
       await page.goto(route);
       for (const title of titles) {
         const trigger = page.getByRole("button", {
-          name: `Open ${title} gallery`,
+          name: `${title} 2 images Open gallery`,
           exact: true,
         });
         await trigger.focus();
@@ -103,7 +103,7 @@ test.describe("touch galleries", () => {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("/netswitch.html");
       const trigger = page.getByRole("button", {
-        name: "Open Networks and Tailscale gallery",
+        name: "Networks and Tailscale 2 images Open gallery",
         exact: true,
       });
       await trigger.tap();

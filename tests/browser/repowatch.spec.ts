@@ -15,7 +15,7 @@ test("RepoWatch showcase links to its own page", async ({ page }) => {
     await expect(img).toHaveAttribute("src", `/projects/repowatch/dashboard${theme === "Dark" ? "-dark" : ""}.webp`);
     await img.scrollIntoViewIfNeeded();
     await img.evaluate((el: HTMLImageElement) => el.decode());
-    await page.getByRole("button", { name: "Open Adding a repository gallery", exact: true }).click();
+    await page.getByRole("button", { name: "Adding a repository 1 image Open gallery", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Adding a repository", exact: true });
     await expect(dialog.getByRole("img")).toHaveCount(1);
     for (const screenshot of await dialog.getByRole("img").all()) {

@@ -16,7 +16,7 @@ for (const theme of ["light", "dark"] as const)
       await page.goto(route);
       const results = await new AxeBuilder({ page })
         .exclude("iframe")
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         .analyze();
       expect(
         results.violations,
