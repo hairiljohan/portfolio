@@ -3,7 +3,7 @@
 
 import {
   AnimatePresence,
-  motion,
+  m,
   type PanInfo,
   useDragControls,
   useReducedMotion,
@@ -160,7 +160,7 @@ export function BottomSheet({
       {open ? (
         <PresenceGate key="backdrop">
           {({ gate }) => (
-            <motion.button
+            <m.button
               type="button"
               aria-label="Close bottom sheet"
               // Outside the sheet, so the focus trap never lands on it; it is
@@ -183,7 +183,7 @@ export function BottomSheet({
       {open ? (
         <PresenceGate key="sheet">
           {({ gate }) => (
-            <motion.div
+            <m.div
               id={id}
               ref={sheetRef}
               drag="y"
@@ -252,7 +252,7 @@ export function BottomSheet({
               </div>
               {/* overscroll-contain stops boundary scrolls from chaining to the page. */}
               <div className={styles.body}>{children}</div>
-            </motion.div>
+            </m.div>
           )}
         </PresenceGate>
       ) : null}

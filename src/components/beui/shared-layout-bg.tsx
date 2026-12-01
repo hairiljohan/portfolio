@@ -4,7 +4,7 @@
 import {
   AnimatePresence,
   type HTMLMotionProps,
-  motion,
+  m,
   useReducedMotion,
   type Variants,
 } from "motion/react";
@@ -108,7 +108,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
           <>
             <AnimatePresence custom={activeId !== null}>
               {activeId !== null ? (
-                <motion.div
+                <m.div
                   variants={reduce ? reducedVariants : variants}
                   initial="initial"
                   animate="animate"
@@ -119,14 +119,14 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
                   style={{ left: -inset, right: -inset }}
                 >
                   {activeId === childKey ? (
-                    <motion.div
+                    <m.div
                       data-beui-highlight=""
                       layoutId={`shared-bg-${uid}`}
                       transition={reduce ? { duration: 0 } : SPRING_LAYOUT}
                       className={cn(styles.pill, pillClassName)}
                     />
                   ) : null}
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
             <span className={styles.content}>{el.props.children}</span>
@@ -155,7 +155,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
     // layoutRoot scopes the pill's layout projection to this list, so fixed or
     // scrolled ancestors can't smear scroll offsets into its movement.
     return as === "ul" ? (
-      <motion.ul
+      <m.ul
         {...(props as HTMLMotionProps<"ul">)}
         ref={forwardedRef as Ref<HTMLUListElement>}
         layoutRoot
@@ -164,9 +164,9 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
         className={cn(styles.root, className)}
       >
         {renderedChildren}
-      </motion.ul>
+      </m.ul>
     ) : (
-      <motion.div
+      <m.div
         {...(props as HTMLMotionProps<"div">)}
         ref={forwardedRef as Ref<HTMLDivElement>}
         layoutRoot
@@ -175,7 +175,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
         className={cn(styles.root, className)}
       >
         {renderedChildren}
-      </motion.div>
+      </m.div>
     );
   },
 );

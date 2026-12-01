@@ -52,3 +52,7 @@ wait 250ms before their word stagger; the default blur settles over 1s with a
 At the document bottom, a heading that is at least 80% visible may reveal even
 if it cannot reach the normal inset trigger. This preserves the delayed fade for
 short final sections such as Contact, including direct hashes and window resizing.
+
+## Lazy-loaded Motion features
+
+Components use Motion's slim `m` API instead of `motion` so the animation features can load in their own chunk after first paint (`src/motion-features.ts`, wired up by `<LazyMotion strict>` in `src/mountPage.tsx`). When updating from upstream, rename `motion.<tag>` to `m.<tag>` and import `m` from `motion/react`; strict mode throws if a full `motion` component slips back in.

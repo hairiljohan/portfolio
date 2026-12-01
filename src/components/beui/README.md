@@ -62,3 +62,7 @@ The spring expansion, dotted-chevron trail and press feedback are retained.
 Labels can wrap on mobile. Expansion responds to a hover-
 capable pointer or visible keyboard focus; reduced motion retains the static
 label and icon. Existing easing, hover and utility helpers are reused.
+
+## Lazy-loaded Motion features
+
+Components use Motion's slim `m` API instead of `motion` so the animation features can load in their own chunk after first paint (`src/motion-features.ts`, wired up by `<LazyMotion strict>` in `src/mountPage.tsx`). When updating from upstream, rename `motion.<tag>` to `m.<tag>` and import `m` from `motion/react`; strict mode throws if a full `motion` component slips back in.

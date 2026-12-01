@@ -2,7 +2,7 @@
 // beui.dev/components/motion/expanding-arrow-button
 
 import {
-  motion,
+  m,
   useReducedMotion,
   type HTMLMotionProps,
 } from "motion/react";
@@ -92,7 +92,7 @@ export const ExpandingArrowLink = forwardRef<
   };
 
   return (
-    <motion.a
+    <m.a
       ref={ref}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -106,7 +106,7 @@ export const ExpandingArrowLink = forwardRef<
       )}
       {...rest}
     >
-      <motion.span
+      <m.span
         layout="size"
         aria-hidden="true"
         transition={layoutTransition}
@@ -119,17 +119,17 @@ export const ExpandingArrowLink = forwardRef<
           accentClassName,
         )}
       >
-        <motion.span
+        <m.span
           animate={{ opacity: active ? 0 : 1 }}
           transition={{ duration: reduce ? 0 : 0.1, ease: EASE_OUT }}
           className={styles.single}
         >
           <DottedChevron className={styles.chevron} />
-        </motion.span>
+        </m.span>
 
         <span className={styles.trail}>
           {ARROW_OPACITY.map((opacity, index) => (
-            <motion.span
+            <m.span
               key={opacity}
               animate={{
                 opacity: active ? 1 : 0,
@@ -145,12 +145,12 @@ export const ExpandingArrowLink = forwardRef<
               className={styles.arrow}
             >
               <DottedChevron className={styles.chevron} />
-            </motion.span>
+            </m.span>
           ))}
         </span>
-      </motion.span>
+      </m.span>
 
-      <motion.span
+      <m.span
         animate={{
           opacity: active ? 0 : 1,
           transform:
@@ -163,8 +163,8 @@ export const ExpandingArrowLink = forwardRef<
         )}
       >
         {children}
-      </motion.span>
-    </motion.a>
+      </m.span>
+    </m.a>
   );
 });
 

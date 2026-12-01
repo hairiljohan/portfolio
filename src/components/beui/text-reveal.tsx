@@ -2,7 +2,7 @@
 // beui.dev/components/motion/text-animation
 
 import {
-  motion,
+  m,
   type Transition,
   useInView,
   useReducedMotion,
@@ -105,7 +105,7 @@ export function TextReveal({
                 filter: { duration, ease: EASE_OUT, delay: d },
               };
           return (
-            <motion.span
+            <m.span
               key={unitKey}
               initial={initial}
               animate={animate}
@@ -116,7 +116,7 @@ export function TextReveal({
               className={styles.unit}
             >
               {unit}
-            </motion.span>
+            </m.span>
           );
         };
 

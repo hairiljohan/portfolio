@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import {
   AnimatePresence,
   LayoutGroup,
-  motion,
+  m,
   useReducedMotion,
   type Transition,
 } from "motion/react";
@@ -216,7 +216,7 @@ export function ProjectFolder({
       <>
         <AnimatePresence initial={false}>
           {isExpanded ? (
-            <motion.button
+            <m.button
               key="project-files-backdrop"
               type="button"
               tabIndex={-1}
@@ -244,7 +244,7 @@ export function ProjectFolder({
           <div className={cn(styles.panel, isClosing && styles.inert)}>
             <AnimatePresence initial={false}>
               {isExpanded ? (
-                <motion.div
+                <m.div
                   key="project-files-header"
                   initial={{ opacity: 0, y: reduce ? 0 : 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -267,21 +267,21 @@ export function ProjectFolder({
                   >
                     <X className={styles.closeIcon} aria-hidden="true" />
                   </button>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
 
             <div className={cn(styles.grid, stacked && styles.stacked)}>
               {isExpanded
                 ? previews.map((preview) => (
-                    <motion.div
+                    <m.div
                       key={preview.id}
                       layoutId={`file-${preview.id}`}
                       transition={transition}
                       className={styles.overlayCard}
                     >
                       {preview.content}
-                    </motion.div>
+                    </m.div>
                   ))
                 : null}
             </div>
@@ -292,7 +292,7 @@ export function ProjectFolder({
 
   return (
     <LayoutGroup id={layoutGroupId}>
-      <motion.button
+      <m.button
         ref={folderButtonRef}
         type="button"
         disabled={disabled}
@@ -330,7 +330,7 @@ export function ProjectFolder({
         transition={reduce ? { duration: 0 } : SPRING_PRESS}
         className={cn(styles.folder, className)}
       >
-        <motion.span
+        <m.span
           aria-hidden="true"
           animate={{ rotateX: isOpen && !reduce ? 15 : 0 }}
           transition={transition}
@@ -347,7 +347,7 @@ export function ProjectFolder({
                       previewItems.length,
                     );
                     return (
-                      <motion.span
+                      <m.span
                         key={preview.id}
                         layoutId={`file-${preview.id}`}
                         initial={false}
@@ -376,7 +376,7 @@ export function ProjectFolder({
                         style={{ zIndex: opened.zIndex }}
                       >
                         {preview.content}
-                      </motion.span>
+                      </m.span>
                     );
                   })
                 : null}
@@ -384,7 +384,7 @@ export function ProjectFolder({
           </span>
         </span>
 
-        <motion.span
+        <m.span
           initial={false}
           animate={{ rotateX: isOpen && !reduce ? -25 : 0 }}
           transition={transition}
@@ -397,8 +397,8 @@ export function ProjectFolder({
             <span className={styles.metaCount}>{countText}</span>
             <span className={styles.description}>{description}</span>
           </span>
-        </motion.span>
-      </motion.button>
+        </m.span>
+      </m.button>
 
       {mounted ? createPortal(overlay, document.body) : null}
     </LayoutGroup>
