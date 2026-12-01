@@ -82,3 +82,24 @@ test("carousel supports native scrolling, full motion, both themes and resizing"
   }
   expect(errors).toEqual([]);
 });
+
+// Screen readers hear the position once the carousel settles, not a count
+// for every scroll frame while swiping (A11Y-06).
+test("the position is announced once after scrolling settles", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const live = page.locator("#showcase [aria-live='polite']");
+  await expect(live).toHaveText("1 of 6");
+  await live.evaluate((el) => {
+    (window as unknown as { announcements: string[] }).announcements = [];
+    new MutationObserver(() => (window as unknown as { announcements: string[] }).announcements.push(el.textContent!))
+      .observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  const track = page.getByRole("group", { name: "Project cards" });
+  await track.evaluate(async (el) => {
+    for (let i = 1; i <= 12; i++) { el.scrollLeft = i * 70; await new Promise((r) => setTimeout(r, 30)); }
+  });
+  await expect(live).not.toHaveText("1 of 6");
+  const announcements = await page.evaluate(() => (window as unknown as { announcements: string[] }).announcements);
+  expect(announcements.length).toBe(1);
+});

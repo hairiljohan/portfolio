@@ -11,6 +11,14 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
   const id = useId();
   const navigationFrame = useRef(0);
   const [range, setRange] = useState({ first: 1, last: 1, atStart: true, atEnd: false });
+  const label = `${range.first === range.last ? range.first : `${range.first}–${range.last}`} of ${projects.length}`;
+  // The visible count follows every scroll frame; screen readers hear it once
+  // the carousel has settled rather than a stream of counts mid-swipe.
+  const [announced, setAnnounced] = useState(label);
+  useEffect(() => {
+    const timer = setTimeout(() => setAnnounced(label), 400);
+    return () => clearTimeout(timer);
+  }, [label]);
 
   useEffect(() => {
     const node = track.current;
@@ -93,9 +101,8 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
       <div className={styles.toolbar}>
         <h3>More projects</h3>
         <div className={`${styles.controls} arc-controls`}>
-          <span className={styles.count} aria-live="polite" aria-atomic="true">
-            {range.first === range.last ? range.first : `${range.first}–${range.last}`} of {projects.length}
-          </span>
+          <span className={styles.count} aria-hidden="true">{label}</span>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">{announced}</span>
           <Tooltip content="Previous projects">
             <Button type="button" variant="secondary" className={styles.arrow} aria-label="Previous projects" aria-controls={id} aria-disabled={range.atStart} onClick={() => step(-1)}>
               <ArrowLeft size={20} aria-hidden="true" />
