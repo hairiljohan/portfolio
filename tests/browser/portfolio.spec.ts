@@ -203,7 +203,9 @@ test("all portfolio images load after scrolling", async ({ page }) => {
   for (const route of routes) {
     await page.goto(route);
     for (const image of await page.locator("img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      // Theme-specific variants (e.g. a dark-only logo) stay display:none and
+      // can't be scrolled to, but they must still load and decode.
+      if (await image.isVisible()) await image.scrollIntoViewIfNeeded();
       await image.evaluate((element: HTMLImageElement) => element.decode());
       expect(
         await image.evaluate(
