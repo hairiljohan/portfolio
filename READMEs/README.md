@@ -4,18 +4,18 @@ Documentation of the project layout and what lives in each folder.
 
 ## Project structure
 
-- Root HTML files – Vite's entry points for the homepage and current project pages.
+- Root HTML files – Vite entry points. Edit each page’s title, description, and social preview tags in its HTML head.
 - `src/` – React and TypeScript source with custom CSS and CSS Modules.
-  - `pages/` – Small entry files that select a page component and metadata key.
-  - `mountPage.tsx` – Shared React mounting, metadata application, Analytics, and Speed Insights setup.
+  - `pages/` – Small entry files that mount the corresponding React page.
+  - `mountPage.tsx` – Shared React mounting, Analytics, and Speed Insights setup.
   - `App.tsx` – Homepage composition.
   - `components/` – Homepage sections and project page components.
     - `layout/` – Shared header, footer, and menu button.
     - `projects/` – Project layout, carousel, images, galleries, and interactive demos.
     - `beui/`, `arc/` – Locally adapted UI components, styles, helpers, and provenance notes.
-  - `data/` – Current project, skills, hobby, and page metadata definitions.
+  - `data/` – Project, skills, hobby, and responsive image data.
   - `hooks/` – Persisted theme selection.
-  - `utils/` – Document metadata helpers.
+  - `utils/` – Input modality tracking and shared breakpoints.
   - `styles/`, `index.css` – Global foundations and theme tokens; component styles are colocated CSS Modules.
   - `types.ts` – Shared content types.
 - `public/` – Static assets served as-is.
