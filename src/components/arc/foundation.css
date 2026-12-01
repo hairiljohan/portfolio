@@ -29,6 +29,6 @@
 
 /* Keep focus visible inside the segmented control's clipped scroll track. */
 .arc-controls button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: -3px;
 }

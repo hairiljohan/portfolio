@@ -8,6 +8,8 @@
   --color-border: #dddfd9;
   --color-accent: rgb(7, 55, 105);
   --color-link-text: var(--color-accent);
+  /* Focus rings must reach 3:1 on every surface (WCAG 1.4.11). */
+  --color-focus: var(--color-accent);
   --color-on-accent: #fff;
   --color-media: #e4e7e3;
   --font-body:
@@ -28,6 +30,8 @@
   --color-border: #343a35;
   --color-accent: rgb(197, 0, 106);
   --color-link-text: #f04b99;
+  /* The dark accent is 2.6–2.8:1 on surface panels; this pink is 4.9:1+. */
+  --color-focus: #f04b99;
   --color-on-accent: #fff;
   --color-media: #252b26;
   --shadow-media: 0 16px 50px -20px rgb(0 0 0 / 65%);
