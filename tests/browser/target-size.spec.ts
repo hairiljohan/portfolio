@@ -30,3 +30,15 @@ for (const route of routes) {
     expect(small).toEqual([]);
   });
 }
+
+// The sticky header takes less of a phone screen (and of a 200%-zoomed
+// window) while keeping 44px targets (VIS-05).
+test("the phone header is compact and keeps 44px targets", async ({ page }) => {
+  await page.goto("/");
+  const header = await page.getByRole("banner").boundingBox();
+  expect(header!.height).toBeLessThanOrEqual(64);
+  for (const target of [page.getByRole("link", { name: "Hairil Johan, home" }), page.getByRole("button", { name: "Menu", exact: true })]) {
+    const box = await target.boundingBox();
+    expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
+  }
+});

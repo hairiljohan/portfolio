@@ -90,7 +90,8 @@
 .mobileTheme { margin-top: var(--space-2); border-top: 1px solid var(--color-border); padding-top: var(--space-6); }
 .mobileTheme p { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-4); }
 @media (max-width: 700px) {
-  .inner { min-height: 80px; }
+  /* Compact sticky header on phones: more room for content, still fits 44px targets. */
+  .inner { min-height: 64px; }
   .controls { gap: var(--space-2); }
   .menu { display: inline-flex; min-height: 44px; }
   .nav, .desktopTheme { display: none; }
