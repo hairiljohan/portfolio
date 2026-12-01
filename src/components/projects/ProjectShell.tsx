@@ -39,8 +39,8 @@ export default function ProjectShell({
         {media ?? <ProjectFigure image={project.image} priority />}
         <div className={styles.content}>{children}</div>
         <nav className={styles.next} aria-label="More projects">
-          <a href="/#showcase">All projects</a>
-          <a href={next.link}>
+          <a className="hit-area" href="/#showcase">All projects</a>
+          <a className="hit-area" href={next.link}>
             Next: {next.title}
             <ArrowRight size={18} aria-hidden="true" />
           </a>

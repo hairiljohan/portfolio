@@ -5,6 +5,18 @@
 .section {
   padding-block: var(--space-section);
 }
+/* Small text links get an invisible 44px-tall hit area (WCAG 2.5.8 and the
+   44px touch guideline) without changing layout or the visible focus ring. */
+.hit-area,
+.text-link {
+  position: relative;
+}
+.hit-area::before,
+.text-link::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - 44px) / 2)) 0;
+}
 .text-link {
   display: inline-flex;
   align-items: center;
