@@ -32,7 +32,9 @@ const TRACK_EM = .06;
 function reveal(instant: boolean, visible: boolean, delay: number, settle = 1): Transition {
   if (instant) return { duration: 0 };
   if (!visible) return { duration: motionTokens.duration.exit, ease: standard };
-  const track = (duration: number, ease = enter) => ({ duration, delay: .25 + delay, ease });
+  // No lead-in: the fade starts as soon as the title crosses the trigger line,
+  // so fast scrollers don't see empty heading slots (MOT-01).
+  const track = (duration: number, ease = enter) => ({ duration, delay, ease });
   return { y: track(settle), x: track(settle), "--wipe": track(settle, standard), filter: track(settle * .78), opacity: track(settle * .65, standard) };
 }
 

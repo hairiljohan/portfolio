@@ -28,8 +28,8 @@ for (const [width, height] of [[390, 900], [1440, 900], [844, 390]]) {
     await page.waitForTimeout(650);
     await expect(firstWord).toHaveCSS("opacity", "0");
     await title.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight / 2, behavior: "instant" }));
-    await page.waitForTimeout(100);
-    await expect(firstWord).toHaveCSS("opacity", "0");
+    // Once past the trigger the fade starts right away, without a lead-in.
+    await expect.poll(() => firstWord.evaluate(el => Number(getComputedStyle(el).opacity)), { timeout: 400 }).toBeGreaterThan(0);
     await expect(title.locator("span").last()).toHaveCSS("opacity", "1");
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await expect(firstWord).toHaveCSS("opacity", "1");
