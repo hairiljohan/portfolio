@@ -96,8 +96,8 @@ export const PROJECTS: Project[] = [
       "YouTube, with fewer repeat clicks. Automatically enable theater mode, choose the highest non-Premium quality, and select Public videos on channel pages.",
     tags: ["JavaScript", "Safari", "Web Extension"],
     image: {
-      src: "/projects/theaterview/settings.png",
-      dark: { src: "/projects/theaterview/settings-dark.png", width: 491, height: 451 },
+      src: "/projects/theaterview/settings.webp",
+      dark: { src: "/projects/theaterview/settings-dark.webp", width: 491, height: 451 },
       alt: "TheaterView settings with Enable TheaterView, Auto highest quality, Auto Public, and Auto PiP on scroll switched on",
       width: 501,
       height: 456,

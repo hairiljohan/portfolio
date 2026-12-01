@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const pages = ["index", "launch-console", "netswitch", "docksense", "theaterview", "tabula", "logit", "repowatch"];
@@ -29,4 +29,13 @@ test("demo videos are compact and have posters", () => {
     const page = readFileSync(new URL(`src/components/${project === "docksense" ? "DockSensePage" : "TheaterViewPage"}.tsx`, root), "utf8");
     assert.match(page, /poster=\{demoPosterSrc\}/);
   }
+});
+
+// Project images are WebP so scripts/generate-responsive-images.mjs covers
+// them (PNG screenshots were skipped and sent at full size).
+test("project images are WebP", () => {
+  const dir = new URL("public/projects/", root);
+  const images = readdirSync(dir, { recursive: true }).filter((file) => /\.(png|jpe?g|gif|webp)$/i.test(file));
+  assert.ok(images.length > 20);
+  assert.deepEqual(images.filter((file) => !file.endsWith(".webp")), []);
 });

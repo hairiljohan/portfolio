@@ -17,7 +17,7 @@ test("Homepage links to the TheaterView project page", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByRole("group", { name: "Color theme" }).getByRole("button", { name: theme, exact: true }).click();
     const img = page.getByRole("img", { name: "TheaterView settings with Enable TheaterView, Auto highest quality, Auto Public, and Auto PiP on scroll switched on", exact: true });
-    await expect(img).toHaveAttribute("src", `/projects/theaterview/settings${theme === "Dark" ? "-dark" : ""}.png`);
+    await expect(img).toHaveAttribute("src", `/projects/theaterview/settings${theme === "Dark" ? "-dark" : ""}.webp`);
     await img.scrollIntoViewIfNeeded();
     await img.evaluate((el: HTMLImageElement) => el.decode());
     await page.setViewportSize({ width: 390, height: 844 });
