@@ -1,6 +1,6 @@
 # Portfolio UI/UX and code audit
 
-Date: 1 December 2026 · Branch: `portfolio-redesign` @ `756f223` · Read-only audit; no source files were changed.
+Date: 1 December 2026 · Branch: `portfolio-redesign` · Audited at `756f223`; all findings since implemented (see Implementation status).
 
 **Scope:** code quality and UI/UX best practice: accessibility, interaction, motion, visual system, responsive behaviour and performance. Positioning, copywriting and case-study content are out of scope by request. They're noted briefly in Appendix A so they aren't lost.
 
@@ -22,8 +22,51 @@ Date: 1 December 2026 · Branch: `portfolio-redesign` @ `756f223` · Read-only a
 
 **Not verified:** a real iOS Safari device, a real screen reader (VoiceOver/NVDA), the hosted Vercel 404 and compression behaviour, and field Core Web Vitals. The Launch Console iframe was excluded from axe, as in the existing suite.
 
-Screenshots are in the session scratchpad, which is temporary. Appendix B lists the scripts that regenerate them:
-`/private/tmp/claude-501/-Users-hairiljohan--claude-spares-spare-hKeMlb/d688ffcb-a316-4df1-a3de-29476ef62fc9/scratchpad/out/`
+The audit screenshots were kept in a temporary session folder that has since been cleared (the machine was restarted). Appendix B describes how to regenerate them.
+
+---
+
+## Implementation status (1 December 2026)
+
+All 29 findings are fixed on `portfolio-redesign`, one commit per finding. Each commit passed unit tests, lint, typecheck, the production build, and the full Playwright suite in Chromium and WebKit before it was pushed. The suite grew from 142 to 232 browser tests plus 11 unit tests, covering the regression tests proposed in section 8.
+
+| ID | Commit | Outcome |
+| --- | --- | --- |
+| A11Y-01 | `51d5298` | Pause/play toggle on the logo strip; the focus-to-stop tab stop now exists only in the static reduced-motion layout |
+| A11Y-02 | `323078e` | `--color-focus` token (`#f04b99` in dark); the chosen accent is unchanged |
+| A11Y-03 | `d69be79` | Gallery buttons are named by their visible text; the axe scan now includes `wcag21a`, `wcag22aa` and `best-practice` |
+| PERF-02 | `eb9fb8d` | Project figures reserve their box before load (image-driven CLS is now 0) |
+| PERF-01 | `02adb7b` | Your 1200 × 630 cards (from `b12cb0a`) re-encoded from ~750 KB PNG to 69–81 KB JPEG |
+| SYS-01 | `87fec5b` | Type, spacing, radius, motion and media-colour tokens; near-duplicate values snapped by at most 1.6 px; guard tests block new literals |
+| CMP-01 | `e9ba623` | ↗ only on off-site links; one hover rule per link family; LinkedIn/GitHub are peer buttons; shared `.tag-list` |
+| CMP-02 | `6a76718` | "products" emphasised by weight and colour instead of an underline. **This replaces the underline you added in `756f223`.** Restore it if you prefer it |
+| A11Y-04 | `102bfc5` | New-tab links include visually hidden "(opens in a new tab)" text |
+| A11Y-05 | `71e59b5` | Invisible 44 px hit areas on small text links, with no layout change |
+| PERF-05 | `418c68c` | Demos re-encoded at 1080p (4.6 → 2.0 MB, 10.5 → 3.5 MB) with WebP posters |
+| PERF-04 | `ee5d641` | `scripts/generate-responsive-images.mjs` (uses the `cwebp` CLI) writes 800w/1600w variants and a manifest; `srcset`/`sizes` on every project image |
+| IA-01 | `78b7f6b` | `404.html` entry with the site header and navigation; Vite `appType: "mpa"` so dev and preview return 404 for unknown URLs |
+| SEO-01 | `c4a6354` | Static HTML heads are the single metadata source (`name="twitter:*"`); the runtime meta layer was removed |
+| PERF-03 | `259fee9` | `LazyMotion` + `m`: shared chunk 132.5 → 112.6 KB gzip, with features loaded in parallel. Build-time prerendering was not done, because of hydration risk in the vendored animation components |
+| RESP-01 | `5eb52c3` | Phone-only "Featured work" row under the hero. Your section order is unchanged, and desktop is unaffected |
+| VIS-01 | `1e9979d` | "Selected projects" uses the standard h2 size and intro layout |
+| VIS-02 | `b78c4f3` | `--measure: 68ch` on prose, demo text and captions |
+| VIS-03 | `165944e` | 13 px minimum text size; the 12 px token was removed |
+| A11Y-07 | `0bf042c` | Removed `aria-roledescription="carousel"` from the logo strip |
+| A11Y-06 | `cd6c743` | The visible count stays live; screen readers get one announcement after scrolling settles |
+| INT-01 | `4356d99` | Pressed states for button-style, text, nav and footer links |
+| MOT-01 | `9d282cc` | Removed the 250 ms reveal lead-in; your tuned trigger position and fade are unchanged |
+| CODE-01 | `d47e6aa` | Arc Button base rule wrapped in `:where()`, so overrides no longer need `!important`; guard test added |
+| CODE-02 | `195d09c` | Shared `src/theme.ts` rule. **This fixed a real divergence:** for an unrecognised stored value, the pre-paint script chose light while the hook followed the system. Images now share one class observer |
+| PERF-06 | `00a802d` | **Correction:** git already ignores `.DS_Store`, so Vercel's git-based deploys never contained them. Only a local `dist/` did. The build now strips them anyway |
+| PERF-07 | `39088b3` | The regular Inter weight is preloaded on every page, using the same hashed file as the CSS |
+| VIS-04 | `034401d` | Solid chevron at rest on the hero CTA; the dotted trail still plays on hover and focus |
+| VIS-05 | `be89a00` | 64 px phone header (desktop stays at 100 px) |
+
+Test-only fixes made along the way:
+- `d4b524c`: the image-loading test hung on the hidden dark-only Amazon logo. This failure predated the audit fixes.
+- `b8e8aa5`: the menu scroll-restore test sampled the scroll position while WebKit was still settling a smooth anchor scroll.
+
+Still not verified: real iOS Safari, real screen readers, and the hosted Vercel 404 and compression behaviour. Appendix A (content) is unchanged and out of scope.
 
 ---
 
@@ -382,6 +425,7 @@ Short notes from the first pass. Not prioritised, because pitch and content are 
 
 ## Appendix B: reproducing the evidence
 
-The scripts are in the scratchpad folder above (`audit.mjs`, `audit2.mjs`, `perf.mjs`, `focus.mjs`). Run them with `node <script>` while `npm run dev` (port 3000) or `vite preview --outDir <build> --port 4173` is running. They only read pages and write screenshots and JSON to `out/`.
+The one-off audit scripts were temporary and have been deleted. Their checks now live in the repository's own tests:
 
-Key screenshots: `_-375.png` / `_-1280.png` (home, full page), `m-fold-light.png` (mobile fold), `d-showcase-dark.png`, `m-docksense-fold.png` (video without a poster), `focus-contact-dark.png` (2.81:1 ring), and `zoom200_*.png`.
+- `npm test`: social-card and video sizes, metadata completeness, the token guards (no hardcoded colours, off-scale sizes or `!important`), and pre-paint/hook theme agreement.
+- `npm run test:browser`: axe (WCAG 2.2 AA plus best practice), focus-ring contrast, 44 px touch targets, line length, the 13 px minimum, image CLS with delayed images, responsive-image selection, the 404 page, new-tab announcements, the logo-strip pause, carousel announcements, and the lazy-loaded Motion fallback, in Chromium and WebKit.
