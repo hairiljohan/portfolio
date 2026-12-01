@@ -58,3 +58,7 @@ short final sections such as Contact, including direct hashes and window resizin
 ## Lazy-loaded Motion features
 
 Components use Motion's slim `m` API instead of `motion` so the animation features can load in their own chunk after first paint (`src/motion-features.ts`, wired up by `<LazyMotion strict>` in `src/mountPage.tsx`). When updating from upstream, rename `motion.<tag>` to `m.<tag>` and import `m` from `motion/react`; strict mode throws if a full `motion` component slips back in.
+
+## Specificity adaptation
+
+The Button base rule is wrapped in `:where(.button)` (zero specificity) so portfolio class names can change its display, size or padding without `!important`.

@@ -31,3 +31,17 @@ test("spacing and type sizes use the scale (fluid clamp() values excepted)", () 
       .map(({ property, value }) => `${file}: ${property}: ${value.trim()}`));
   assert.deepEqual(offenders, []);
 });
+
+// Overrides of vendored components use className + the zero-specificity
+// :where() base rules instead of !important. The only exceptions are the
+// reduced-motion kill switch and the [hidden] reset.
+test("portfolio CSS does not use !important", () => {
+  const offenders = owned.flatMap((file) =>
+    readFileSync(join(src, file), "utf8").split("\n")
+      .map((line, index) => ({ line: line.trim(), number: index + 1 }))
+      .filter(({ line }) => line.includes("!important"))
+      .filter(({ line }) => !/(animation|transition): none !important;/.test(line))
+      .filter(() => file !== "styles/reset.css")
+      .map(({ line, number }) => `${file}:${number}: ${line}`));
+  assert.deepEqual(offenders, []);
+});
