@@ -27,7 +27,7 @@ const SITE_URL = (() => {
 
 const SOCIAL_IMAGE = `${SITE_URL}/social-card.png`;
 const SOCIAL_IMAGE_ALT =
-  "Preview of Hairil Johan's portfolio showcasing projects and specialties";
+  "A finely textured off-white and navy gradient for Hairil Johan's portfolio";
 const SOCIAL_IMAGE_WIDTH = "1200";
 const SOCIAL_IMAGE_HEIGHT = "630";
 
