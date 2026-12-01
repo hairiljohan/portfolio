@@ -30,7 +30,7 @@ export default function ProjectShell({
           <p className={styles.category}>{project.category}</p>
           <h1>{project.title}</h1>
           <p className={styles.summary}>{summary}</p>
-          <ul className={styles.tags} aria-label="Technologies">
+          <ul className="tag-list" aria-label="Technologies">
             {project.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}

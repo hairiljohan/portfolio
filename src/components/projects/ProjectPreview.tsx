@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "../../types";
 import styles from "./ProjectPreview.module.css";
 import ProjectImage from "./ProjectImage";
@@ -35,14 +35,14 @@ export default function ProjectPreview({
         <p className={styles.category}>{project.category}</p>
         <h3>{project.title}</h3>
         <p className={styles.description}>{project.description}</p>
-        <ul className={styles.tags} aria-label="Technologies">
+        <ul className={`tag-list ${styles.tags}`} aria-label="Technologies">
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
         <a className="text-link" href={project.link}>
           View {project.title}
-          <ArrowUpRight aria-hidden="true" />
+          <ArrowRight aria-hidden="true" />
         </a>
       </div>
     </article>

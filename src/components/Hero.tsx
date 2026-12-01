@@ -1,5 +1,5 @@
 import { ExpandingArrowLink } from "./beui/expanding-arrow-link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import styles from "./Home.module.css";
 import { TextReveal } from "./beui/text-reveal";
 export default function Hero() {
@@ -31,7 +31,7 @@ export default function Hero() {
         <ExpandingArrowLink href="#showcase">View projects</ExpandingArrowLink>
         <a className="text-link" href="#contact">
           Get in touch
-          <ArrowUpRight aria-hidden="true" />
+          <ArrowDown aria-hidden="true" />
         </a>
       </div>
     </section>

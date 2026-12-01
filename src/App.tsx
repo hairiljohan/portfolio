@@ -134,7 +134,7 @@ export default function App() {
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <a
-                className="text-link"
+                className="action-link secondary"
                 href="https://github.com/hairiljohan"
                 target="_blank"
                 rel="noopener noreferrer"

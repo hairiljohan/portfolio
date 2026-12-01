@@ -36,7 +36,7 @@ for (const theme of ["light", "dark"] as const) {
     await page.goto("/");
     const targets: [string, Locator][] = [
       ["contact button on surface", page.locator("#contact").getByRole("link", { name: /LinkedIn/ })],
-      ["contact text link on surface", page.locator("#contact").getByRole("link", { name: /GitHub/ })],
+      ["contact secondary button on surface", page.locator("#contact").getByRole("link", { name: /GitHub/ })],
       ["carousel arrow", page.getByRole("button", { name: "Next projects" })],
       ["theme segment", page.getByRole("group", { name: "Color theme" }).getByRole("button").first()],
       ["hero link", page.getByRole("link", { name: /Get in touch/ })],
