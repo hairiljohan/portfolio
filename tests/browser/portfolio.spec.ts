@@ -204,8 +204,12 @@ test("all portfolio images load after scrolling", async ({ page }) => {
     await page.goto(route);
     for (const image of await page.locator("img").all()) {
       // Theme-specific variants (e.g. a dark-only logo) stay display:none and
-      // can't be scrolled to, but they must still load and decode.
-      if (await image.isVisible()) await image.scrollIntoViewIfNeeded();
+      // can't be scrolled to, but they must still load and decode. Lazy
+      // images in a hidden layout (the phone-only Featured work row on
+      // desktop) are intentionally never fetched, so skip those.
+      const visible = await image.isVisible();
+      if (!visible && (await image.getAttribute("loading")) === "lazy") continue;
+      if (visible) await image.scrollIntoViewIfNeeded();
       await image.evaluate((element: HTMLImageElement) => element.decode());
       expect(
         await image.evaluate(

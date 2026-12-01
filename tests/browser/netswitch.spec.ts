@@ -80,7 +80,7 @@ test("screenshots follow explicit and system themes across card, page, and galle
   await themes.getByRole("button", { name: "Light", exact: true }).click();
   await expect(hero).toHaveAttribute("src", "/projects/netswitch/dns-profiles.webp");
   await page.goto("/");
-  const card = page.locator('a[href="/netswitch.html"] img');
+  const card = page.locator('#showcase a[href="/netswitch.html"] img');
   await expect(card).toHaveAttribute("src", "/projects/netswitch/cover-pixel.webp");
   await themes.getByRole("button", { name: "Dark", exact: true }).click();
   await expect(card).toHaveAttribute("src", "/projects/netswitch/cover-pixel.webp");
