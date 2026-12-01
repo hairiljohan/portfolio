@@ -22,6 +22,11 @@
   letter-spacing: normal;
   color: var(--color-text-muted);
 }
+/* Emphasis without an underline: underlined text reads as a link. */
+.emphasis {
+  color: var(--color-text);
+  font-weight: 500;
+}
 .viewport {
   overflow: clip;
   margin-top: var(--space-3);

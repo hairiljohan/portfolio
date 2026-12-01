@@ -34,3 +34,12 @@ test("reduced motion shows a static, keyboard-scrollable strip without a toggle"
   await expect(strip).toHaveAttribute("tabindex", "0");
   expect(await strip.locator("> div").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
+
+test("no non-link text is underlined like a link", async ({ page }) => {
+  await page.goto("/");
+  const underlined = await page.$$eval("main *", (elements) =>
+    elements
+      .filter((el) => !el.closest("a") && getComputedStyle(el).textDecorationLine.includes("underline"))
+      .map((el) => el.textContent?.trim()));
+  expect(underlined).toEqual([]);
+});

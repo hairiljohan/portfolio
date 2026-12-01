@@ -33,7 +33,7 @@ export default function BrandCarousel() {
     <section className={`container ${styles.carousel}`} aria-labelledby="brands-title" aria-roledescription="carousel">
       <div className={styles.header}>
         <h2 className={styles.heading} id="brands-title">
-          <span>An <em>avid</em> user of <u>products</u> made by</span>
+          <span>An <em>avid</em> user of <strong className={styles.emphasis}>products</strong> made by</span>
         </h2>
         {!reduceMotion && (
           <div className="arc-controls">
