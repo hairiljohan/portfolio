@@ -5,6 +5,7 @@ import { getProject } from "../data/projects";
 import styles from "./DockSensePage.module.css";
 
 const demoVideoSrc = "/projects/docksense/demo.mp4";
+const demoPosterSrc = "/projects/docksense/demo-poster.webp";
 
 export default function DockSensePage() {
   return (
@@ -13,7 +14,7 @@ export default function DockSensePage() {
       media={
         <figure className={styles.videoFigure}>
           {demoVideoSrc ? (
-            <video className={styles.video} src={demoVideoSrc} controls playsInline preload="metadata" aria-label="DockSense docking and undocking demonstration" />
+            <video className={styles.video} src={demoVideoSrc} poster={demoPosterSrc} controls playsInline preload="metadata" aria-label="DockSense docking and undocking demonstration" />
           ) : (
             <div className={styles.videoPlaceholder}>
               <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">

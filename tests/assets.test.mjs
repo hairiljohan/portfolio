@@ -18,3 +18,15 @@ test("social preview images are small JPEG/PNG files that exist", () => {
     }
   }
 });
+
+// Demo videos are click-to-play, but large files still cost mobile data and
+// seek time; posters keep the frame meaningful before playback (PERF-05).
+test("demo videos are compact and have posters", () => {
+  for (const project of ["docksense", "theaterview"]) {
+    const size = statSync(new URL(`public/projects/${project}/demo.mp4`, root)).size;
+    assert.ok(size < 4_000_000, `${project}/demo.mp4 is ${size} bytes`);
+    assert.ok(statSync(new URL(`public/projects/${project}/demo-poster.webp`, root)).size < 150_000);
+    const page = readFileSync(new URL(`src/components/${project === "docksense" ? "DockSensePage" : "TheaterViewPage"}.tsx`, root), "utf8");
+    assert.match(page, /poster=\{demoPosterSrc\}/);
+  }
+});

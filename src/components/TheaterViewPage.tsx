@@ -3,6 +3,7 @@ import { getProject } from "../data/projects";
 import styles from "./TheaterViewPage.module.css";
 
 const demoVideoSrc = "/projects/theaterview/demo.mp4";
+const demoPosterSrc = "/projects/theaterview/demo-poster.webp";
 
 export default function TheaterViewPage() {
   const project = getProject("theaterview");
@@ -15,7 +16,7 @@ export default function TheaterViewPage() {
       <ProjectSection title="See it in action">
         <figure className={styles.videoFigure}>
           {demoVideoSrc ? (
-            <video className={styles.video} src={demoVideoSrc} controls playsInline preload="metadata" aria-label="TheaterView YouTube walkthrough" />
+            <video className={styles.video} src={demoVideoSrc} poster={demoPosterSrc} controls playsInline preload="metadata" aria-label="TheaterView YouTube walkthrough" />
           ) : (
             <div className={styles.videoPlaceholder}>
               <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
