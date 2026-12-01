@@ -28,6 +28,7 @@ export default function ScreenshotFolder({
             <span className={styles.figure} role="figure">
               <ProjectImageView
                 image={image}
+                sizes="(max-width: 700px) 100vw, 60rem"
                 loading="lazy"
                 decoding="async"
               />

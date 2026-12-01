@@ -62,6 +62,7 @@ export function ProjectFigure({
       <div className={styles.image}>
         <ProjectImageView
           image={image}
+          sizes="(max-width: 700px) calc(100vw - 2.5rem), min(66rem, 100vw - 6rem)"
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />

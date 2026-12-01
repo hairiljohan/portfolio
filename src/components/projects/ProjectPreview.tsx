@@ -25,6 +25,9 @@ export default function ProjectPreview({
         <ProjectImage
           image={project.cover ?? project.image}
           alt=""
+          sizes={index === 0
+            ? "(max-width: 700px) calc(100vw - 2.5rem), min(72rem, 100vw - 6rem)"
+            : "(max-width: 700px) 88vw, min(35rem, 50vw)"}
           loading={index === 0 ? "eager" : "lazy"}
           fetchPriority={index === 0 ? "high" : "auto"}
           decoding="async"
