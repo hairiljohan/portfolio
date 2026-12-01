@@ -8,9 +8,9 @@
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--space-2);
   color: var(--color-link-text);
-  font-size: 0.9375rem;
+  font-size: var(--text-ui);
   font-weight: 500;
 }
 .text-link:hover {
@@ -25,13 +25,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   min-height: 48px;
-  padding: 0.65rem 1.35rem;
+  padding: var(--space-3) var(--space-5);
   background: var(--color-text);
   color: var(--color-background);
-  border-radius: 100px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 .action-link:hover {
@@ -58,7 +58,7 @@
   top: -6rem;
   left: 1rem;
   z-index: 100;
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   background: var(--color-text);
   color: var(--color-background);
 }

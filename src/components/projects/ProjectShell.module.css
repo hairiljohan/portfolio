@@ -1,16 +1,16 @@
 .intro {
-  padding-top: 2.5rem;
-  padding-bottom: 3rem;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-12);
 }
 .back {
   color: var(--color-text-muted);
-  margin-bottom: 4rem;
-  font-size: 0.875rem;
+  margin-bottom: var(--space-16);
+  font-size: var(--text-sm);
 }
 .category {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
-  margin-bottom: 1.2rem;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-5);
 }
 .intro h1 {
   font-size: clamp(2.5rem, 5vw, 4.25rem);
@@ -22,22 +22,22 @@
   color: var(--color-text-muted);
   line-height: 1.65;
   max-width: 48rem;
-  margin-block: 1.75rem;
+  margin-block: var(--space-7);
 }
 .tags {
   list-style: none;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  gap: var(--space-3) var(--space-6);
   color: var(--color-text-muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
 }
 .tags li + li {
   margin: 0;
 }
 .figure {
-  margin-block: 1rem 2rem;
+  margin-block: var(--space-4) var(--space-8);
   min-width: 0;
 }
 .image {
@@ -56,71 +56,71 @@
      680px height cap at the image's own ratio. */
   width: min(100%, var(--img-width), calc(680px * var(--img-ratio)));
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-media);
 }
 .figure figcaption {
   color: var(--color-text-muted);
-  font-size: 0.875rem;
-  margin-top: 1rem;
+  font-size: var(--text-sm);
+  margin-top: var(--space-4);
   max-width: 48rem;
   line-height: 1.7;
 }
 .content {
-  padding-top: 2rem;
+  padding-top: var(--space-8);
 }
 .section {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 3rem;
-  padding-block: 3rem;
+  gap: var(--space-12);
+  padding-block: var(--space-12);
   border-top: 1px solid var(--color-border);
 }
 .section h2 {
-  font-size: 1.6rem;
+  font-size: var(--text-3xl);
   line-height: 1.25;
 }
 .prose {
   min-width: 0;
   color: var(--color-text-muted);
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
 }
 .prose p + p {
-  margin-top: 1.25rem;
+  margin-top: var(--space-5);
 }
 .prose ul,
 .prose ol {
-  padding-left: 1.25rem;
+  padding-left: var(--space-5);
   margin-top: 0;
 }
 .prose h3 {
   color: var(--color-text);
-  margin-bottom: 0.7rem;
-  font-size: 1.15rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
 .notes {
   display: grid;
-  gap: 2rem;
+  gap: var(--space-8);
 }
 .notes section + section {
-  padding-top: 1.5rem;
+  padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
 }
 .next {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: var(--space-8);
   border-top: 1px solid var(--color-border);
-  padding-block: 3rem 4rem;
-  margin-top: 3rem;
-  font-size: 0.875rem;
+  padding-block: var(--space-12) var(--space-16);
+  margin-top: var(--space-12);
+  font-size: var(--text-sm);
 }
 .next a {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-3);
 }
 .next a:hover {
   color: var(--color-accent);
@@ -132,7 +132,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-media);
   overflow: hidden;
-  margin-block: 1rem 3rem;
+  margin-block: var(--space-4) var(--space-12);
 }
 .demo iframe {
   display: block;
@@ -144,23 +144,23 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  font-size: 0.875rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
   color: var(--color-text-muted);
   background: var(--color-surface);
 }
 @media (max-width: 700px) {
   .intro {
-    padding-top: 1.5rem;
+    padding-top: var(--space-6);
   }
   .back {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-10);
   }
   .section {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding-block: 2.5rem;
+    gap: var(--space-5);
+    padding-block: var(--space-10);
   }
   .next {
     align-items: start;

@@ -6,6 +6,7 @@ import { MenuIcon } from "../arc/icon-morph/icon-morph";
 import SegmentedControl from "../arc/segmented-control/segmented-control";
 import { SharedLayoutBg } from "../beui/shared-layout-bg";
 import { useTheme, type ThemeMode } from "../../hooks/useTheme";
+import { DESKTOP_MEDIA_QUERY } from "../../utils/breakpoints";
 import styles from "./Header.module.css";
 
 const links = [["About", "#about"], ["Projects", "#showcase"], ["Contact", "#contact"]];
@@ -41,7 +42,7 @@ export default function Header({ home = false }: { home?: boolean }) {
     try { sessionStorage.removeItem(pendingLogoFlight); } catch { /* Navigation still works without storage. */ }
   }, [home]);
   useEffect(() => {
-    const media = matchMedia("(min-width: 701px)");
+    const media = matchMedia(DESKTOP_MEDIA_QUERY);
     const onResize = () => { if (media.matches) setOpen(false); };
     media.addEventListener("change", onResize);
     return () => media.removeEventListener("change", onResize);

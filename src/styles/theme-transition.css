@@ -36,6 +36,11 @@
   inherits: true;
   initial-value: #073769;
 }
+@property --color-media-feature {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfe5df;
+}
 @property --color-media {
   syntax: "<color>";
   inherits: true;
@@ -46,7 +51,7 @@
   :root {
     transition-property: --color-background, --color-surface,
       --color-surface-raised, --color-text, --color-text-muted,
-      --color-border, --color-accent, --color-media;
+      --color-border, --color-accent, --color-media, --color-media-feature;
     transition-duration: 320ms;
     transition-timing-function: ease-in-out;
   }

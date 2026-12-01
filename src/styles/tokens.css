@@ -14,11 +14,55 @@
   --color-media: #e4e7e3;
   --font-body:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Media panel behind the featured screenshot; pixel-art covers share
+     their artwork's own background in both themes. */
+  --color-media-feature: #dfe5df;
+  --color-media-pixel: #202822;
+  --color-signal: #ffcf70;
+
+  /* Type scale. Display headings keep their own fluid clamp() sizes. */
+  --text-2xs: 0.75rem; /* 12px */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-ui: 0.9375rem; /* 15px */
+  --text-base: 1rem; /* 16px */
+  --text-md: 1.0625rem; /* 17px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.4rem; /* 22.4px */
+  --text-3xl: 1.6rem; /* 25.6px */
+
+  /* Spacing scale (4px base). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+  --space-28: 7rem;
   --space-section: clamp(5rem, 10vw, 9rem);
+
+  --radius-sm: 6px;
   --radius-media: 12px;
+  --radius-pill: 999px;
   --shadow-media: 0 14px 44px -20px rgb(20 30 20 / 25%);
+
   --duration-fast: 180ms;
+  --duration-medium: 320ms;
   --ease-standard: ease;
+
+  /* Breakpoint: CSS custom properties can't be used inside @media, so the
+     single layout breakpoint is max-width: 700px everywhere (JS reads it
+     from src/utils/breakpoints.ts). The NetSwitch/DockSense demos switch to
+     a compact layout at 600px because their own content is wider. */
 }
 :root.dark {
   color-scheme: dark;
@@ -34,5 +78,6 @@
   --color-focus: #f04b99;
   --color-on-accent: #fff;
   --color-media: #252b26;
+  --color-media-feature: #202822;
   --shadow-media: 0 16px 50px -20px rgb(0 0 0 / 65%);
 }

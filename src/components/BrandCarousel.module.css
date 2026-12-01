@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
 }
 .toggle {
   width: 44px;
@@ -17,14 +17,14 @@
   align-items: center;
   justify-items: center;
   min-height: 2.5rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-ui);
   font-weight: 400;
   letter-spacing: normal;
   color: var(--color-text-muted);
 }
 .viewport {
   overflow: clip;
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
   mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
 }
 .track {
