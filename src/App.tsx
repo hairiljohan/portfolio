@@ -109,7 +109,9 @@ export default function App() {
         >
           <div className={styles.workHeading}>
             <InViewTitle id="work-title" text="Selected projects" />
-            <p>Experiments, useful tools, and things I’m learning.</p>
+            <p className={styles.sectionIntro}>
+              Experiments, useful tools, and things I’m learning.
+            </p>
           </div>
           <ProjectPreview project={PROJECTS[0]} index={0} />
           <ProjectCarousel projects={PROJECTS.slice(1)} />
