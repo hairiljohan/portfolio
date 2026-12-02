@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+// vercel.json isn't exercised by vite preview or the browser tests, so check
+// the rules that matter here. Verify the live headers after each deploy (see
+// README.md).
+const root = new URL("../", import.meta.url);
+const config = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
+const headersFor = (source) => config.headers.find((rule) => rule.source === source)?.headers ?? [];
+
+// Pushes to the redesign branch must not deploy on their own (PLAN.md).
+test("automatic deployments stay off for portfolio-redesign", () => {
+  assert.equal(config.git?.deploymentEnabled?.["portfolio-redesign"], false);
+});
+
+// Vite content-hashes everything it writes to /assets/, so those files can be
+// cached for a year instead of revalidated on every view (PERF-12).
+test("hashed build assets are cached as immutable, and nothing else is", () => {
+  const cache = headersFor("/assets/(.*)").find((header) => header.key === "Cache-Control");
+  assert.equal(cache?.value, "public, max-age=31536000, immutable");
+  const immutable = config.headers.filter((rule) => rule.headers.some((header) => /immutable/.test(header.value)));
+  assert.deepEqual(immutable.map((rule) => rule.source), ["/assets/(.*)"]);
+  // public/assets/ would merge unhashed files into that folder.
+  assert.equal(existsSync(new URL("public/assets", root)), false, "public/assets/ must not exist");
+});
