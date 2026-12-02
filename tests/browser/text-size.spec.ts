@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const routes = ["/", "/launch-console.html", "/netswitch.html", "/docksense.html", "/theaterview.html", "/tabula.html", "/logit.html", "/repowatch.html", "/404.html"];
+import { allRoutes as routes } from "../routes.ts";
 
 // Text on phones should never drop below 13px (VIS-03). Checks every element
 // that renders its own text in the page body (the Launch Console iframe is

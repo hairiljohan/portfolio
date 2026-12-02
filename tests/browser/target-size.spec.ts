@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const routes = ["/", "/launch-console.html", "/netswitch.html", "/docksense.html", "/theaterview.html", "/tabula.html", "/logit.html", "/repowatch.html"];
+import { pageRoutes as routes } from "../routes.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 

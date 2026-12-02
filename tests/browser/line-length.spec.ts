@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const routes = ["/", "/launch-console.html", "/netswitch.html", "/docksense.html", "/theaterview.html", "/tabula.html", "/logit.html", "/repowatch.html"];
+import { pageRoutes as routes } from "../routes.ts";
 
 // Body text should wrap at roughly 60-80 characters (VIS-02). Measure each
 // text block's rendered width in its own font's `ch` unit.

@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { pageNames } from "./routes.ts";
 
 // Each entry's static <head> is the only metadata source (crawlers and link
 // unfurlers don't run JavaScript), so it must be complete and unambiguous.
 const root = new URL("../", import.meta.url);
-const pages = ["index", "launch-console", "netswitch", "docksense", "theaterview", "tabula", "logit", "repowatch"];
+const pages = pageNames;
 const count = (html, pattern) => (html.match(pattern) ?? []).length;
 const content = (html, attr, key) =>
   html.match(new RegExp(`${attr}="${key}"\\s+content="([^"]*)"`))?.[1];

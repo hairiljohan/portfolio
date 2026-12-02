@@ -1,17 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { allRoutes as routes } from "../routes.ts";
 
-const routes = [
-  "/",
-  "/launch-console.html",
-  "/netswitch.html",
-  "/docksense.html",
-  "/theaterview.html",
-  "/tabula.html",
-  "/logit.html",
-  "/repowatch.html",
-  "/404.html",
-];
+
 
 // Scroll to the bottom and back so in-view animations have run and lazy
 // content has rendered before scanning.

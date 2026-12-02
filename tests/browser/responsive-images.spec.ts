@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { pageRoutes } from "../routes.ts";
 
 // Phones should download width variants, not the 1448-3004px originals.
 test.describe("responsive images on a 2x phone", () => {
@@ -21,7 +22,7 @@ test.describe("responsive images on a 2x phone", () => {
 });
 
 test("every srcset candidate exists", async ({ page, request }) => {
-  for (const route of ["/", "/netswitch.html", "/docksense.html", "/logit.html", "/repowatch.html", "/tabula.html", "/theaterview.html"]) {
+  for (const route of pageRoutes) {
     await page.goto(route);
     const candidates = await page.$$eval("img[srcset]", (imgs) =>
       imgs.flatMap((img) => img.getAttribute("srcset")!.split(",").map((part) => part.trim().split(" ")[0])));

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { projectCount } from "../routes.ts";
 
 for (const width of [390, 1440]) {
   test(`project carousel layout and controls at ${width}px`, async ({ page }) => {
@@ -7,7 +8,8 @@ for (const width of [390, 1440]) {
     const carousel = page.getByRole("region", { name: "More projects" });
     const track = carousel.getByRole("group", { name: "Project cards", exact: true });
     const cards = track.locator("[data-project-slide]");
-    await expect(cards).toHaveCount(6);
+    // Every project except the featured one sits in the carousel.
+    await expect(cards).toHaveCount(projectCount - 1);
     await expect(page.locator("#showcase > article h3")).toHaveText("Launch Console");
     await carousel.scrollIntoViewIfNeeded();
     const geometry = await track.evaluate(el => ({ width: el.clientWidth, card: el.children[0].getBoundingClientRect().width, overflow: el.scrollWidth > el.clientWidth }));

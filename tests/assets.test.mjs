@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { pageNames } from "./routes.ts";
 
 const root = new URL("../", import.meta.url);
-const pages = ["index", "launch-console", "netswitch", "docksense", "theaterview", "tabula", "logit", "repowatch"];
+const pages = pageNames;
 
 // Link unfurlers (Slack, LinkedIn, WhatsApp, iMessage) skip or time out on
 // large preview images, so keep every card small and correctly sized.

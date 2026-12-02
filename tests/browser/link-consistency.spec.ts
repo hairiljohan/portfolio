@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const routes = ["/", "/launch-console.html", "/netswitch.html", "/docksense.html", "/theaterview.html", "/tabula.html", "/logit.html", "/repowatch.html"];
+import { pageRoutes as routes } from "../routes.ts";
 
 // The ↗ glyph means "leaves the site"; internal links use → or ↓.
 test("the external-link icon only marks links that leave the site", async ({ page }) => {

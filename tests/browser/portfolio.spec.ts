@@ -1,22 +1,13 @@
 import { test, expect } from "@playwright/test";
-const routes = [
-  "/",
-  "/launch-console.html",
-  "/netswitch.html",
-  "/docksense.html",
-  "/theaterview.html",
-  "/tabula.html",
-  "/logit.html",
-  "/repowatch.html",
-];
-test("homepage exposes seven project links and preserves section anchors", async ({
+import { pageRoutes as routes, projectCount } from "../routes.ts";
+test("homepage exposes every project link and preserves section anchors", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(
     page.getByRole("link", { name: "View projects", exact: true }),
   ).toHaveAttribute("href", "#showcase");
-  await expect(page.locator("#showcase article")).toHaveCount(7);
+  await expect(page.locator("#showcase article")).toHaveCount(projectCount);
   for (const id of [
     "hero",
     "showcase",
