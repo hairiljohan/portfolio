@@ -29,3 +29,8 @@ test("vendor-react holds the React DOM client renderer", () => {
 test("the shared app chunk stays small", () => {
   assert.ok(chunk("mountPage").gzip < 30_000, `mountPage is ${chunk("mountPage").gzip} bytes gzipped`);
 });
+
+// The carousel tooltip (Radix + floating-ui) loads after first paint (PERF-10).
+test("the home page entry stays small", () => {
+  assert.ok(chunk("main").gzip < 12_000, `main is ${chunk("main").gzip} bytes gzipped`);
+});

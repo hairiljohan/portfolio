@@ -80,6 +80,8 @@ test("carousel arrows show keyboard and hover tooltips without changing navigati
   await page.goto("/#showcase");
   const carousel = page.getByRole("region", { name: "More projects" });
   const next = carousel.getByRole("button", { name: "Next projects", exact: true });
+  // The tooltip loads once the page is idle (PERF-10).
+  await expect(carousel.locator("[data-tooltip-ready]")).toHaveCount(2);
   await next.hover();
   await expect(page.getByRole("tooltip")).toHaveAccessibleName("Next projects");
   await page.keyboard.press("Escape");
@@ -145,4 +147,21 @@ test("touch navigation does not require hover or leave tooltips open", async ({ 
   await page.getByRole("link", { name: "View Launch Console", exact: true }).tap();
   await expect(page).toHaveURL(/launch-console.html$/);
   await context.close();
+});
+
+// The tooltip wraps the arrow buttons once it has loaded (PERF-10). That
+// remounts them, so it must wait while one holds keyboard focus.
+test("keyboard focus on a carousel arrow survives the tooltip loading", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/arc\/tooltip\/tooltip\.tsx|\/assets\/tooltip-[^/]+\.js$/, async (route) => { await held; await route.continue(); });
+  await page.goto("/#showcase");
+  const carousel = page.getByRole("region", { name: "More projects" });
+  const next = carousel.getByRole("button", { name: "Next projects", exact: true });
+  await next.focus();
+  release();
+  await page.waitForTimeout(500);
+  await expect(next).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(carousel.locator("[data-tooltip-ready]")).toHaveCount(2);
 });

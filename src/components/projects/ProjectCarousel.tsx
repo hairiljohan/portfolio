@@ -1,8 +1,8 @@
-import { Tooltip } from "../arc/tooltip/tooltip";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "../arc/button/button";
 import type { Project } from "../../types";
+import LazyTooltip from "./LazyTooltip";
 import ProjectPreview from "./ProjectPreview";
 import styles from "./ProjectCarousel.module.css";
 
@@ -103,16 +103,16 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
         <div className={`${styles.controls} arc-controls`}>
           <span className={styles.count} aria-hidden="true">{label}</span>
           <span className="sr-only" aria-live="polite" aria-atomic="true">{announced}</span>
-          <Tooltip content="Previous projects">
+          <LazyTooltip content="Previous projects">
             <Button type="button" variant="secondary" className={styles.arrow} aria-label="Previous projects" aria-controls={id} aria-disabled={range.atStart} onClick={() => step(-1)}>
               <ArrowLeft size={20} aria-hidden="true" />
             </Button>
-          </Tooltip>
-          <Tooltip content="Next projects">
+          </LazyTooltip>
+          <LazyTooltip content="Next projects">
             <Button type="button" variant="secondary" className={styles.arrow} aria-label="Next projects" aria-controls={id} aria-disabled={range.atStart && range.atEnd} onClick={() => step(1)}>
               <ArrowRight size={20} aria-hidden="true" />
             </Button>
-          </Tooltip>
+          </LazyTooltip>
         </div>
       </div>
       <div id={id} ref={track} className={styles.track} role="group" aria-label="Project cards" tabIndex={0}
