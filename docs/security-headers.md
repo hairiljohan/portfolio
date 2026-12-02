@@ -21,7 +21,7 @@ All response headers are set in `vercel.json`, the only place they are configure
 | --- | --- | --- |
 | `default-src` | `'self'` | Same origin unless a directive below says otherwise |
 | `script-src` | `'self'` | No inline scripts; the pre-paint theme script is the file `/theme-init.js` |
-| `style-src` | `'self' 'unsafe-inline'` | A report-only run without `'unsafe-inline'` found no violations (see code-audit.md); it is kept until that is confirmed on a deployment |
+| `style-src` | `'self' 'unsafe-inline'` | A report-only run without `'unsafe-inline'` found no violations (see "Not verified" under Implementation status in `docs/code-audit.md`); it is kept until that is confirmed on a deployment |
 | `img-src` | `'self'` | All images, including the Launch Console demo's, are same-origin files |
 | `font-src` | `'self'` | Inter is bundled from `@fontsource/inter` |
 | `connect-src` | `'self'` | Vercel Analytics and Speed Insights post to `/_vercel/*` on the same origin |

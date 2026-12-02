@@ -1,6 +1,6 @@
 # Portfolio code audit: performance, dead code, legacy files and refactoring
 
-Date: 2 December 2026 · Branch: `portfolio-redesign` · Audited at `578ffe0` · Status: findings only. Nothing has been changed yet.
+Date: 2 December 2026 · Branch: `portfolio-redesign` · Audited at `578ffe0` · Status: all findings implemented (see Implementation status).
 
 **Scope:** performance, dead code, legacy files and config, and whether a refactor is needed. Out of scope: everything that `docs/ux-audit.md` marks fixed (unless it has regressed), the decisions listed below, copy and content, visual design, and local tooling (`.agents/`, `.claude/`, `.superpowers/`, `skills-lock.json`).
 
@@ -12,6 +12,105 @@ Date: 2 December 2026 · Branch: `portfolio-redesign` · Audited at `578ffe0` ·
 - The Arc integration's ~54 KB accepted cost.
 
 Two findings touch these, and each one says why it doesn't reopen them: PERF-13 adds a static preload, not prerendering, and PERF-10 delays when the Arc tooltip loads instead of removing it.
+
+## Implementation status (2 December 2026)
+
+All 39 findings are implemented on `portfolio-redesign`, except PERF-18, which was profiled and needs no change (see its row). Each change is its own commit with its ID, pushed as it landed. Each commit passed `npm test`, lint, typecheck and a production build. The full Playwright suite (Chromium and WebKit) and the new production-build smoke tests ran at the end of every batch. Nothing was deployed. An independent re-check, given only this report and the commit list, re-ran every test and byte measurement and found every finding done. It caught a focus test that could pass without exercising the deferral (fixed in `dad3f73`), a doc pointing at evidence this report didn't yet record (now in "Not verified" below), and the DEAD-06 commit-message error noted in its row.
+
+The "before" numbers were re-measured at `92ed051`, after `191e329`, which removed the phone-only Featured work row. That's why home differs slightly from the audit's baseline. Method as in "How this was checked": `vite build` into a scratch folder, then `vite preview` with slow 4G, 4× CPU, 390 × 844 at DPR 3, median of 3.
+
+Four places where the implementation departs from the finding's text, each recorded in its commit:
+- **PERF-14:** the 2400w variant alone would have missed 4 of the 18 heavy originals, the ones 1616–2400 px wide. Their top variant is capped at their own width. A visual review found q80 blotchy on the dark wallpaper of 8 dark-theme files, so those use q90.
+- **PERF-15:** a visual review found 2× logos soft on 3× phones, so Amazon and Codex are exported at 3×. PNG was kept so the public URLs don't change.
+- **PERF-16:** subtracting the padding, as proposed, still overstated the width (310 vs 251 px). The image is limited by its frame's height, so `sizes` follows that formula instead.
+- **PERF-18:** profiled at 1.8 ms of script per viewport-height change at 4× CPU, with no long task. Neither proposed fix reduces that, and rounding the height would move the tuned reveal trigger. No change.
+
+### Totals
+
+| Measure | Before | After |
+| --- | --: | --: |
+| Shared app chunk (`mountPage`) | 340.73 KB / 112.70 KB gz | 71.58 KB / 26.27 KB gz |
+| React runtime chunk (`vendor-react`, long-cached) | 12.46 KB / 4.38 KB gz | 222.38 KB / 68.95 KB gz |
+| Home entry (`main`) | 79.65 KB / 28.68 KB gz | 23.92 KB / 8.95 KB gz |
+| Unit tests / browser tests | 16 / 236 | 41 / 278, plus 40 production-build smoke tests |
+
+### Per-page initial JavaScript (static import closure, gzip)
+
+What moved out loads after first paint: Motion features, `animate()`, analytics and, on home, the tooltip.
+
+| Page | Before | After |
+| --- | --: | --: |
+| index | 148.5 KB | 107.2 KB |
+| netswitch | 127.5 KB | 105.8 KB |
+| docksense | 127.1 KB | 105.6 KB |
+| logit | 125.1 KB | 103.4 KB |
+| repowatch | 124.8 KB | 103.0 KB |
+| theaterview | 122.2 KB | 100.6 KB |
+| launch-console | 122.1 KB | 100.3 KB |
+| tabula | 121.2 KB | 99.4 KB |
+| 404 | 117.6 KB | 95.7 KB |
+
+### Throttled metrics (median of 3, slow 4G, 4× CPU, 390 px)
+
+| Page | FCP | LCP | CLS | TBT | Transfer |
+| --- | --- | --- | --- | --- | --- |
+| Home | 1384 → 1160 ms | 1384 → 1160 ms | 0.002 → 0.002 | 0 → 0 | 316 → 271 KB |
+| NetSwitch | 1260 → 1288 ms | 1908 → 1288 ms | 0 → 0 | 0 → 0 | 262 → 265 KB |
+| DockSense | 1280 → 1384 ms | 2176 → 1384 ms | 0 → 0 | 0 → 0 | 275 → 279 KB |
+| LogIt | 1228 → 1260 ms | 1756 → 1260 ms | 0 → 0 | 0 → 0 | 235 → 238 KB |
+| Tabula | 1176 → 1104 ms | 1472 → 1104 ms | 0 → 0 | 0 → 0 | 206 → 209 KB |
+
+On project pages, LCP now equals FCP: the hero arrives with first paint. FCP rises slightly on three of them because the preloaded hero shares the connection with first paint (PERF-13).
+
+### By finding
+
+| ID | Commit | Outcome |
+| --- | --- | --- |
+| PERF-12 | `95f4e88` | `/assets/*` cached for a year as immutable; nothing else is. In a Vercel-like local server, a warm home → Tabula navigation makes 2 revalidations instead of 13, with FCP 532 → 384 ms (NetSwitch 700 → 552 ms). The re-check counted 13 rather than 9 because Batch 2 added chunks. Not yet confirmed on a deployment |
+| PERF-09 | `62cc974` | Arc Button loads `animate()` on its first morph or on idle; recorded in the Arc README. `mountPage` 46.91 → 27.36 KB gz (after PERF-11); home initial JS 148.5 → 128.0 KB gz |
+| PERF-08 | `ac839e1` | Closed folders ask for `sizes="96px"` and the open gallery for full size. Images at 1440 px DPR 2: NetSwitch 428 → 192 KB, LogIt 382 → 164 KB, DockSense 228 → 114 KB. At 390 px DPR 3: 102 → 73, 80 → 49, 185 → 113 KB |
+| PERF-14 | `52697e3`, `ac62f97` | A top variant at min(width, 2400 px) replaces the original in srcset for every original wider than 1600 px (18 files, 2.54 → 1.01 MB). The NetSwitch desktop hero goes 148 → 51 KB (dark: 215 → 78 KB). Visually reviewed: 8 dark-theme files at q90, the rest at q80. The unit test covers images wider than 1600 px. The 1448 px pixel covers (92–123 KB, crisp pixel art) are still their own largest source. `ac62f97` corrected the browser test's page list |
+| REF-01 | `64d4319` | `tests/site-structure.test.mjs` ties each project to its entry, Vite input, sitemap URL, page file and social card. A deliberately removed input fails it |
+| PERF-10 | `ab28894`, `dad3f73` | `LazyTooltip` wraps the carousel arrows after load, on idle, and waits while an arrow has focus. `main` 28.68 → 8.95 KB gz. Together with PERF-09/11/17, home initial JS goes 148.5 → 107.2 KB gz and FCP 1384 → 1160 ms. `dad3f73` made the focus test prove the deferral |
+| PERF-13 | `b1b4878` | All 7 project heads preload their hero (per theme where the image differs; DockSense preloads its poster). LCP: NetSwitch 1900 → 1308, LogIt 1764 → 1272, Tabula 1384 → 1120, DockSense 2200 → 1384 ms; FCP +48 to +208 ms. A spec checks that one preload applies and matches the hero, which downloads once, on dev and production builds |
+| LEGACY-07 | `7f668c1` | The strip step cleans the configured `outDir`, and a missing folder is a no-op. A build with no `dist/` works; the old code crashed with ENOENT |
+| PERF-11 | `e38dbaa` | `vendor-react` holds the whole React runtime: 222.38 KB / 68.95 KB gz, with a hash that survives app-only changes. `mountPage` 112.70 → 46.91 KB gz at that commit |
+| DEAD-01 | `93e8560` | `anthropic.svg` and `openai.svg` removed (never on `main`) |
+| DEAD-02 | `3bedb3f` | `social-card-dark.jpg` removed (never on `main`) |
+| DEAD-03 | `8de1396` | Root `vite-env.d.ts` removed |
+| LEGACY-01 | `255b11b` | `public/_headers` removed; a test keeps headers only in `vercel.json` |
+| LEGACY-03 | `98f92d6` | `X-XSS-Protection` and `interest-cohort` dropped; `img-src 'self'; font-src 'self'`; `frame-ancestors 'self'` added. Served with these headers, every page in both themes and both engines raised no violations |
+| REF-02 | `62c8441`, `964f2d4` | `tests/routes.ts` derives the page list from `PROJECTS` for the 10 specs and both counts. `964f2d4` also derived three carousel-count strings the audit missed |
+| REF-03 | `1eb685c` | The head test checks repeated values, the 5 derived values against `PROJECTS`, and the shared tags against `index.html`; home's `og:url`/`twitter:url` gained the trailing slash |
+| REF-04 | `bbeabdd` | `ProjectVideo` (with a `spaced` prop) replaces both copies; the placeholder and the two page CSS modules are gone |
+| PERF-15 | `9d6aa1c` | Amazon and Codex at 3× display width (2× was visibly soft on 3× phones), Claude Code at 2×, still PNG under the same public URLs. Theme-only Amazon logos are lazy, so the hidden one isn't fetched. On a phone in light mode the strip fetches 82.4 → 57.5 KB. That's less than the audit's WebP estimate, because the files stayed PNG at 3× |
+| PERF-16 | `86a835d` | The featured image's phone `sizes` follows its height-bound width (251 px at 390 px), so a 3× phone loads the 800w variant (8.0 KB instead of 21.4 KB). The audit's padding-only fix would still have picked the original. A spec checks 360–700 px |
+| PERF-17 | `3587965` | Analytics and Speed Insights load after `load` in a 1.03 KB gz chunk; `mountPage` −1.09 KB gz. Beacon scripts confirmed in a local preview; not yet confirmed on Vercel |
+| DEAD-04 | `ae03c25` | Unreachable alternating-row rules removed; the `compact` prop now follows from the index |
+| DEAD-05 | `48283e7` | `--space-28` removed |
+| DEAD-06 | `f83d47b` | Four dead functions and `.guard-label-sub` removed; demo regenerated. **Correction:** the commit says `main.min.js` is unchanged, but it changed by 2 bytes (Terser now inlines a helper that lost callers); behaviour is the same |
+| DEAD-07 | `e2d6d9a` | Archived to `docs/archive/card-usage.md` with a note |
+| LEGACY-02 | `805fd22` | `framework`/`buildCommand`/`outputDirectory` replace `builds`; local `npm run build` gives the same 187-file `dist/`. Not deployed: run the README's post-deploy checks on a manual preview |
+| LEGACY-04 | `b15d10a` | `tsconfig.json` references `tsconfig.app.json` (`src/`, no Node types) and `tsconfig.node.json` (configs, tests); `npm run typecheck` is `tsc -b`, 1.7 s cold, and `process` in `src/` no longer type-checks |
+| LEGACY-05 | `c274979` | Per-folder globals; `demos/` linted; the intentional empty `catch` explains itself |
+| LEGACY-06 | `a5c4016` | `tests/demo-sync.test.mjs` re-minifies the demo in memory and compares it with the committed output |
+| LEGACY-08 | `8f404c7` | `npm run test:prod` builds, previews and runs the 404, Launch Console, lazy Motion, metadata and (from `b1b4878`) hero-preload specs in both engines; stale `/test-results/` ignore removed |
+| LEGACY-09 | `bfe460c` | Explicit `/landingpage/` redirect before the wildcard, with an order test. Not yet confirmed on a deployment |
+| LEGACY-10 | `dece250` | `/README.md` (commands, layout, adding a project, deploy workflow, post-deploy checks) and `docs/security-headers.md`. `READMEs/` now holds only your gitignored `PUSH.md` |
+| LEGACY-11 | `7f30599` | `docs/archive/2026-10-redesign-plan.md` with a superseded-parts note; `ux-audit.md` links updated |
+| LEGACY-12 | `e1668be` | Notes that only the DockSense and NetSwitch prompts are recorded |
+| LEGACY-13 | `f52a553` | The standalone demo's canonical is `/launch-console.html`, asserted in its spec |
+| PERF-18 | — | **No change, by measurement:** 1.8 ms of script per viewport-height change at 4× CPU, no long task. rAF coalescing doesn't reduce it, and rounding the height would shift the tuned reveal trigger |
+| LEGACY-14 | — (local) | Deleted locally, no commit: 7 `.DS_Store` files, `public/assets/` (held the 8th) and the empty `src/components/arc/drawer/` |
+
+### Not verified
+
+- **Production behaviour of the new `vercel.json`:** LEGACY-02's build declaration, PERF-12's cache header, LEGACY-03's headers and LEGACY-09's redirect. This branch doesn't auto-deploy. Run the README's "After a deployment" `curl -I` checks on a manual preview before merging.
+- **`style-src 'unsafe-inline'`:** a report-only CSP without it raised no violations on any page, in both themes, in Chromium and WebKit, including the galleries, tooltip, menu and demo. It is kept until the same check passes on a deployed preview; removing it is then a one-line change in `vercel.json` and `docs/security-headers.md`.
+- **Still not verified:** real devices, real screen readers, field Core Web Vitals and brotli timings on Vercel.
+- **Known flake:** `project-carousel.spec.ts:66` (Chromium, full motion) failed once under full-suite CPU load in the Batch 5 gate. It passed 6/6 in isolation, as in the audit's baseline.
+
+---
 
 ## How this was checked
 
