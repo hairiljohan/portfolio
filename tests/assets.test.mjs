@@ -67,3 +67,21 @@ test("the strip plugin cleans the configured outDir, not a hardcoded dist/", () 
   assert.match(config, /config\.build\.outDir/);
   assert.doesNotMatch(config, /stripDsStore\(path\.resolve\(__dirname, "dist"\)\)/);
 });
+
+// Originals are encoded far heavier than the generated variants, so once a
+// capped top variant exists it replaces the original in srcset (PERF-14,
+// same rule as srcSetFor in ProjectImage.tsx). The largest file any browser
+// can pick stays small. (Pixel-art covers are 1448px and smaller originals
+// stay their own largest source.)
+test("each wide screenshot's largest srcset candidate is under 100 KB", () => {
+  const manifest = JSON.parse(readFileSync(new URL("src/data/responsive-images.json", root), "utf8"));
+  for (const [src, { widths, natural }] of Object.entries(manifest)) {
+    if (natural <= 1600) continue;
+    const top = widths.at(-1);
+    const capped = top === natural || top >= 2400;
+    assert.ok(capped, `${src} (${natural}px) has a capped top variant`);
+    const largest = capped ? src.replace(/\.webp$/, `-${top}w.webp`) : src;
+    const size = statSync(new URL(`public${largest}`, root)).size;
+    assert.ok(size < 100_000, `${largest} is ${size} bytes`);
+  }
+});

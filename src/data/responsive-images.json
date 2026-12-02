@@ -20,14 +20,16 @@
   "/projects/docksense/usb-devices-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      1704
     ],
     "natural": 1704
   },
   "/projects/docksense/usb-devices.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      1616
     ],
     "natural": 1616
   },
@@ -52,14 +54,16 @@
   "/projects/logit/blacklist-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
   "/projects/logit/blacklist.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
@@ -72,28 +76,32 @@
   "/projects/logit/login-items-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
   "/projects/logit/login-items.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
   "/projects/logit/settings-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
   "/projects/logit/settings.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
@@ -106,42 +114,48 @@
   "/projects/netswitch/dns-profiles-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
   "/projects/netswitch/dns-profiles.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
   "/projects/netswitch/networks-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
   "/projects/netswitch/networks.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
   "/projects/netswitch/tailscale-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
   "/projects/netswitch/tailscale.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 3004
   },
@@ -166,14 +180,16 @@
   "/projects/repowatch/dashboard-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
   "/projects/repowatch/dashboard.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2840
   },
@@ -186,14 +202,16 @@
   "/projects/tabula/start-page-dark.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2400
   },
   "/projects/tabula/start-page.webp": {
     "widths": [
       800,
-      1600
+      1600,
+      2400
     ],
     "natural": 2400
   },
