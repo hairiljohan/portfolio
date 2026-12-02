@@ -49,7 +49,6 @@
   --space-14: 3.5rem;
   --space-16: 4rem;
   --space-18: 4.5rem;
-  --space-28: 7rem;
   --space-section: clamp(5rem, 10vw, 9rem);
 
   /* Comfortable line length for body text (~60-80 characters). */
