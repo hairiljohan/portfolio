@@ -92,17 +92,11 @@
   grid-column: 2;
   align-self: end;
 }
-.preview:nth-child(odd):not(.featured):not(.card) .media {
-  order: 2;
-}
 @media (max-width: 700px) {
   .preview {
     grid-template-columns: 1fr;
     gap: var(--space-7);
     padding-block: var(--space-12);
-  }
-  .preview:nth-child(odd):not(.featured):not(.card) .media {
-    order: 0;
   }
   .media {
     padding: var(--space-5);

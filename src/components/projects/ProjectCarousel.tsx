@@ -137,7 +137,7 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
         }}>
         {projects.map((project, index) => (
           <div key={project.id} data-project-slide className={styles.slide} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}`}>
-            <ProjectPreview project={project} index={index + 1} compact />
+            <ProjectPreview project={project} index={index + 1} />
           </div>
         ))}
       </div>
