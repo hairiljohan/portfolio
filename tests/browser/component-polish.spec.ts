@@ -159,8 +159,15 @@ test("keyboard focus on a carousel arrow survives the tooltip loading", async ({
   const carousel = page.getByRole("region", { name: "More projects" });
   const next = carousel.getByRole("button", { name: "Next projects", exact: true });
   await next.focus();
+  const loaded = page.waitForResponse(/arc\/tooltip\/tooltip\.tsx|\/assets\/tooltip-[^/]+\.js$/);
   release();
-  await page.waitForTimeout(500);
+  await loaded;
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(300);
+  // The tooltip has loaded: the unfocused Previous arrow is wrapped, while the
+  // focused Next arrow waits and keeps focus.
+  await expect(carousel.locator("[data-tooltip-ready]")).toHaveCount(1);
+  await expect(carousel.locator("[data-tooltip-ready]").getByRole("button", { name: "Previous projects" })).toHaveCount(1);
   await expect(next).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(carousel.locator("[data-tooltip-ready]")).toHaveCount(2);
