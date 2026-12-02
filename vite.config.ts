@@ -46,7 +46,10 @@ export default defineConfig(() => {
         },
         output: {
           manualChunks: {
-            "vendor-react": ["react", "react-dom"],
+            // The whole React runtime, including the client renderer, so its
+            // hash survives app-only deploys and returning visitors keep it
+            // cached (PERF-11). "react-dom" alone is just a small shim.
+            "vendor-react": ["react", "react-dom", "react-dom/client", "scheduler"],
           },
         },
       },
