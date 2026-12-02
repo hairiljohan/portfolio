@@ -1,3 +1,5 @@
+> **Archived.** This describes a `Card` component (with Tailwind classes) that was deleted in `8265f73`, when the site moved to CSS Modules. Kept for history only (DEAD-07 in `docs/code-audit.md`).
+
 # Card Component Usage Guide
 
 ## Overview
