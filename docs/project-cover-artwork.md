@@ -2,6 +2,8 @@
 
 Generated with the built-in image generation tool. Covers are separate from the real, theme-aware screenshots on project detail pages. The same dark pixel-art scene is used in both site themes.
 
+This file records the prompts for the DockSense and NetSwitch covers only. The LogIt, RepoWatch, Tabula and TheaterView covers (`public/projects/<id>/cover-pixel.webp`) aren't documented here; add their prompts below if you have them. The Motion section applies to every cover.
+
 ## DockSense
 
 Asset: `public/projects/docksense/cover-pixel.webp`
