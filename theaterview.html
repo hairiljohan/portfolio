@@ -82,6 +82,8 @@
 
     <!-- Start the body font with the CSS rather than after it (less FOUT). -->
     <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" crossorigin />
+    <!-- Fetch the hero image with the HTML instead of after the JavaScript renders it (PERF-13). -->
+    <link rel="preload" as="image" imagesrcset="/projects/theaterview/cover-pixel-800w.webp 800w, /projects/theaterview/cover-pixel.webp 1448w" imagesizes="(max-width: 700px) calc(100vw - 2.5rem), min(66rem, 100vw - 6rem)" fetchpriority="high" />
     <link rel="stylesheet" href="/src/index.css" />
     <script src="/theme-init.js"></script>
   </head>

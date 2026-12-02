@@ -6,7 +6,7 @@ import { defineConfig } from "@playwright/test";
 // so headers and redirects still need the post-deploy checks in README.md.
 export default defineConfig({
   testDir: "./tests/browser",
-  testMatch: ["not-found.spec.ts", "launch-console.spec.ts", "lazy-motion.spec.ts", "meta.spec.ts"],
+  testMatch: ["not-found.spec.ts", "launch-console.spec.ts", "lazy-motion.spec.ts", "meta.spec.ts", "hero-preload.spec.ts"],
   outputDir: "/tmp/portfolio-test-results-prod",
   fullyParallel: true,
   use: { baseURL: "http://127.0.0.1:4173", reducedMotion: "reduce" },

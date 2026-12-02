@@ -85,6 +85,9 @@
 
     <!-- Start the body font with the CSS rather than after it (less FOUT). -->
     <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" crossorigin />
+    <!-- Fetch the hero image with the HTML instead of after the JavaScript renders it (PERF-13). -->
+    <link rel="preload" as="image" imagesrcset="/projects/tabula/start-page-800w.webp 800w, /projects/tabula/start-page-1600w.webp 1600w, /projects/tabula/start-page-2400w.webp 2400w" imagesizes="(max-width: 700px) calc(100vw - 2.5rem), min(66rem, 100vw - 6rem)" fetchpriority="high" media="(prefers-color-scheme: light)" />
+    <link rel="preload" as="image" imagesrcset="/projects/tabula/start-page-dark-800w.webp 800w, /projects/tabula/start-page-dark-1600w.webp 1600w, /projects/tabula/start-page-dark-2400w.webp 2400w" imagesizes="(max-width: 700px) calc(100vw - 2.5rem), min(66rem, 100vw - 6rem)" fetchpriority="high" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="/src/index.css" />
     <script src="/theme-init.js"></script>
   </head>

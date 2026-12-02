@@ -81,7 +81,7 @@ test("project heads match the project data", async () => {
 // the pre-paint theme script, image size, card type) is identical on every
 // page, so a shared-head change that misses one entry fails here.
 test("shared head tags are identical on every page", () => {
-  const varying = /rel="canonical"|name="(title|description|twitter:(url|title|description|image|image:alt))"|property="og:(url|title|description|image|image:alt)"|type="module"/;
+  const varying = /rel="canonical"|name="(title|description|twitter:(url|title|description|image|image:alt))"|property="og:(url|title|description|image|image:alt)"|type="module"|as="image"/;
   const shared = (page) =>
     [...head(page).matchAll(/<(meta|link|script)\b[^>]*>/g)]
       .map(([tag]) => tag.replace(/\s+/g, " "))

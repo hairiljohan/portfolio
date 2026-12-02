@@ -76,6 +76,8 @@
 
     <!-- Start the body font with the CSS rather than after it (less FOUT). -->
     <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" crossorigin />
+    <!-- Fetch the hero image with the HTML instead of after the JavaScript renders it (PERF-13). -->
+    <link rel="preload" as="image" href="/projects/docksense/demo-poster.webp" fetchpriority="high" />
     <link rel="stylesheet" href="/src/index.css" />
     <script src="/theme-init.js"></script>
   </head>
