@@ -9,7 +9,7 @@
     "build:demo": "node scripts/build-launch-console.mjs",
     "build": "npm run build:demo && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -b",
     "lint": "eslint .",
     "test:browser": "playwright test",
     "test:prod": "playwright test --config playwright.prod.config.ts"
