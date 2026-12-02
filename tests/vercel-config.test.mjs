@@ -60,3 +60,12 @@ test("every old landing page URL redirects to the Launch Console demo", () => {
     assert.ok(existsSync(new URL(file.startsWith("interactive") ? `public/${file}` : file, root)), destination);
   }
 });
+
+// The deprecated `builds` form overrode the project's build settings; the
+// build is now declared directly (LEGACY-02).
+test("the build is declared without the legacy builds property", () => {
+  assert.equal(config.builds, undefined);
+  assert.equal(config.framework, "vite");
+  assert.equal(config.buildCommand, "npm run build");
+  assert.equal(config.outputDirectory, "dist");
+});

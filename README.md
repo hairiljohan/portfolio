@@ -61,7 +61,7 @@ Asset generators, run by hand when their inputs change:
 
 ### After a deployment
 
-`vite preview` doesn't apply `vercel.json`, so check headers and redirects on the deployed URL:
+`vite preview` doesn't apply `vercel.json`, so check headers and redirects on the deployed URL. Run all of these on a manual preview deployment before the next merge to `main`: `vercel.json` now declares the build with `framework`, `buildCommand` and `outputDirectory` instead of the legacy `builds` property (LEGACY-02), and its headers and redirects changed in the same audit.
 
 ```bash
 curl -sI https://<deployment>/ | grep -iE "^HTTP|content-security-policy|permissions-policy|x-frame-options"
