@@ -11,7 +11,9 @@ test("the page works while animation features are still loading", async ({ page 
   const held = new Promise<void>((resolve) => (release = resolve));
   await page.route(/motion-features/, async (route) => { await held; await route.continue(); });
 
-  await page.goto("/");
+  // In a production build WebKit holds the load event for the pending chunk,
+  // so don't wait for it: the point is that the page works before it arrives.
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Hairil Johan");
   await page.getByRole("link", { name: "View projects" }).click();
   await expect(page).toHaveURL(/#showcase$/);

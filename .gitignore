@@ -22,11 +22,10 @@ vite.config.*.timestamp-*
 dist
 dist-ssr
 
-# Test results and coverage
+# Test results and coverage (Playwright writes results to /tmp)
 coverage/
 *.lcov
 .nyc_output/
-/test-results/
 /playwright-report/
 /playwright/.cache/
 /blob-report/

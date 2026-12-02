@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:prod": "playwright test --config playwright.prod.config.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
