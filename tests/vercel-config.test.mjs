@@ -45,3 +45,18 @@ test("security headers are current and the CSP is tight", () => {
   assert.match(csp, /frame-ancestors 'self'/);
   assert.doesNotMatch(csp, /\bhttps:(?!\/\/)|\bdata:/);
 });
+
+// Old links to the retired landing page keep working, including the bare
+// folder URL with a trailing slash, which the wildcard rule misses (LEGACY-09).
+test("every old landing page URL redirects to the Launch Console demo", () => {
+  const sources = config.redirects.map((rule) => rule.source);
+  const slash = sources.indexOf("/landingpage/");
+  assert.ok(slash >= 0 && slash < sources.indexOf("/landingpage/:path*"), "/landingpage/ comes before the wildcard");
+  assert.equal(config.redirects[slash].destination, "/interactive/launch-console/");
+  assert.ok(config.redirects.every((rule) => rule.permanent));
+  // Redirect targets exist in the build.
+  for (const { destination } of config.redirects) {
+    const file = destination.replace(/:path\*$/, "").replace(/\/$/, "/index.html").replace(/^\//, "");
+    assert.ok(existsSync(new URL(file.startsWith("interactive") ? `public/${file}` : file, root)), destination);
+  }
+});

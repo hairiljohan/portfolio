@@ -60,6 +60,11 @@
       "permanent": true
     },
     {
+      "source": "/landingpage/",
+      "destination": "/interactive/launch-console/",
+      "permanent": true
+    },
+    {
       "source": "/landingpage/:path*",
       "destination": "/interactive/launch-console/:path*",
       "permanent": true
