@@ -7,6 +7,8 @@ test("updated standalone console loads minified assets and responds to commands"
   await page.goto("/interactive/launch-console/index.html");
   await expect(page.locator('script[src="./main.min.js"]')).toHaveCount(1);
   await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute("href", "./styles.min.css");
+  // The standalone demo points search engines at the project page (LEGACY-13).
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hairiljohan.me/launch-console.html");
   await expect(page.locator("#console-root")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "help", exact: true }).click();
   await expect(page.locator("#output")).toContainText("[help] commands:");
