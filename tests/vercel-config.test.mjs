@@ -30,3 +30,18 @@ test("hashed build assets are cached as immutable, and nothing else is", () => {
 test("there is no second headers file", () => {
   assert.equal(existsSync(new URL("public/_headers", root)), false);
 });
+
+// Only current, necessary headers (LEGACY-03): X-XSS-Protection is deprecated
+// (OWASP: don't set it), interest-cohort is no longer a recognised feature,
+// and nothing loads images or fonts from other origins or data: URLs.
+test("security headers are current and the CSP is tight", () => {
+  const all = headersFor("/(.*)");
+  const value = (key) => all.find((header) => header.key === key)?.value ?? "";
+  assert.equal(all.some((header) => header.key === "X-XSS-Protection"), false);
+  assert.doesNotMatch(value("Permissions-Policy"), /interest-cohort/);
+  const csp = value("Content-Security-Policy");
+  assert.match(csp, /img-src 'self';/);
+  assert.match(csp, /font-src 'self';/);
+  assert.match(csp, /frame-ancestors 'self'/);
+  assert.doesNotMatch(csp, /\bhttps:(?!\/\/)|\bdata:/);
+});
