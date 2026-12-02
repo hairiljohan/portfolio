@@ -1159,7 +1159,9 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         if (n.stop) n.stop();
         n.disconnect();
-      } catch (e) {}
+      } catch {
+        // Already stopped or disconnected: nothing left to clean up.
+      }
     });
     danceNodes.clear();
   }
