@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(() => {
+  let outDir = path.resolve(__dirname, "dist");
   return {
     // Multi-page app: unknown URLs 404 in dev and preview, like production,
     // instead of silently serving the home page.
@@ -17,10 +18,15 @@ export default defineConfig(() => {
       {
         // Vite copies public/ wholesale, including macOS Finder metadata.
         // Git ignores .DS_Store, but a local build uploaded by hand would not.
+        // Strip the folder this build wrote to, so `--outDir` builds are
+        // cleaned too and never touch the repo's own dist/ (LEGACY-07).
         name: "strip-ds-store",
         apply: "build",
+        configResolved(config) {
+          outDir = path.resolve(config.root, config.build.outDir);
+        },
         closeBundle() {
-          stripDsStore(path.resolve(__dirname, "dist"));
+          stripDsStore(outDir);
         },
       },
     ],

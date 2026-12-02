@@ -53,3 +53,16 @@ test("the build strips .DS_Store files at any depth", async () => {
   assert.equal(existsSync(join(dir, "assets/nested/.DS_Store")), false);
   assert.equal(existsSync(join(dir, "index.html")), true);
 });
+
+// A build with --outDir, or a clean checkout without dist/, must not crash in
+// the strip step (LEGACY-07).
+test("stripping a missing build folder is a no-op", async () => {
+  const { stripDsStore } = await import("../scripts/strip-ds-store.mjs");
+  assert.deepEqual(stripDsStore("/nonexistent/dist-that-does-not-exist"), []);
+});
+
+test("the strip plugin cleans the configured outDir, not a hardcoded dist/", () => {
+  const config = readFileSync(new URL("vite.config.ts", root), "utf8");
+  assert.match(config, /config\.build\.outDir/);
+  assert.doesNotMatch(config, /stripDsStore\(path\.resolve\(__dirname, "dist"\)\)/);
+});
