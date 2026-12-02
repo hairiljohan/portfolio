@@ -42,7 +42,7 @@ Re-measured on the production build (slow 4G, 4× CPU, 390 px phone): layout shi
 | PERF-02 | `eb9fb8d` | Project figures reserve their box before load (image-driven CLS is now 0) |
 | PERF-01 | `02adb7b`, `56960f5` | Your 1200 × 630 cards (from `b12cb0a`) re-encoded from ~750 KB PNG to 69–81 KB JPEG. Each project page now has its own card (32–82 KB), rendered by `scripts/generate-social-cards.mjs` from its cover art; the home page keeps yours |
 | SYS-01 | `87fec5b`, `26f6b62` | Type, spacing, radius, motion, scrim, shadow and media-colour tokens across all CSS, including vendored Arc/beUI (exact values; near-duplicates snapped by at most 1.6 px). The first pass missed four animation durations and the vendored files. Guard tests now cover colours, type, rem spacing, radii and durations. Deliberately literal, and documented: pixel-tuned control geometry in the segmented control, arrow link and folder; vendored timings coupled to JS constants; and `#000` in alpha masks |
-| CMP-01 | `e9ba623` | ↗ only on off-site links; one hover rule per link family; LinkedIn/GitHub are peer buttons; shared `.tag-list`. The hero CTA keeps its distinct beUI style, because PLAN.md records it as your choice (only its icon changed, in VIS-04) |
+| CMP-01 | `e9ba623` | ↗ only on off-site links; one hover rule per link family; LinkedIn/GitHub are peer buttons; shared `.tag-list`. The hero CTA keeps its distinct beUI style, because `docs/archive/2026-10-redesign-plan.md` records it as your choice (only its icon changed, in VIS-04) |
 | CMP-02 | `6a76718` | "products" emphasised by weight and colour instead of an underline. **This replaces the underline you added in `756f223`.** Restore it if you prefer it |
 | A11Y-04 | `102bfc5` | New-tab links include visually hidden "(opens in a new tab)" text |
 | A11Y-05 | `71e59b5` | Invisible 44 px hit areas on small text links, with no layout change |
@@ -275,14 +275,14 @@ Severity: **Critical** = fails WCAG A/AA or blocks users · **High** = clearly h
 
 **PERF-05 · Demo videos have no poster** · DockSense, TheaterView · Medium · S · Defect
 - *Evidence:* `<video … preload="metadata">` with no `poster` (`DockSensePage.tsx:16`, `TheaterViewPage.tsx:18`). Chromium shows an arbitrary mid-transition frame (`m-docksense-fold.png`). iOS Safari may show an empty box (not verified on a device). The files are 4.6 MB and **10.5 MB**.
-- *Fix:* `poster="/projects/docksense/demo-poster.webp"` (the pattern PLAN.md used for the old cleanup video), and re-encode TheaterView (H.264 CRF ~28 at 1280 px wide should land near 2–3 MB).
+- *Fix:* `poster="/projects/docksense/demo-poster.webp"` (the pattern `docs/archive/2026-10-redesign-plan.md` used for the old cleanup video), and re-encode TheaterView (H.264 CRF ~28 at 1280 px wide should land near 2–3 MB).
 
 **IA-01 · No custom 404** · Site · Medium · S · Defect
 - *Evidence:* there's no `404.html` in the repo or the build. In dev, `/does-not-exist.html` returns 200 with the home page. On Vercel a static build without `404.html` serves the platform's generic page, with no navigation back into the site (not verified on the hosted site).
 - *Fix:* add a `404.html` entry (a 9th input in `vite.config.ts`) using `Header`/`Footer`, one sentence, and links to Projects and Home.
 
 **RESP-01 · No mobile content priority** · Home · Medium · S · Opinion
-- *Evidence:* at 375 × 812, `#showcase` starts at 3,244 px and Contact at 4,601 px, out of 5,084 px (`_-375.png`). The mobile layout is a well-designed single column, but it keeps the desktop order, so the most interactive content is three-plus screens down. PLAN.md records this order as deliberate.
+- *Evidence:* at 375 × 812, `#showcase` starts at 3,244 px and Contact at 4,601 px, out of 5,084 px (`_-375.png`). The mobile layout is a well-designed single column, but it keeps the desktop order, so the most interactive content is three-plus screens down. `docs/archive/2026-10-redesign-plan.md` records this order as deliberate.
 - *Fix options:* reorder sections on mobile only (DOM order matters for screen readers, so changing the actual order is better than CSS `order`), or add a compact "jump to projects" row under the hero CTAs. Either way, keep the existing anchor IDs.
 
 **VIS-01 · Inverted heading hierarchy** · Home · Medium · S · Opinion
@@ -306,7 +306,7 @@ Severity: **Critical** = fails WCAG A/AA or blocks users · **High** = clearly h
 - **A11Y-06 (Defect):** the carousel counter `<span aria-live="polite">` (`ProjectCarousel.tsx:96`) is updated by a scroll listener, so it may announce "1 of 6… 2 of 6…" repeatedly while swiping (not verified with a screen reader). Update it only on settle (`scrollend`, or a debounce) or after button and key actions.
 - **A11Y-07 (Defect):** `aria-roledescription="carousel"` on the logo-strip `<section>` (`BrandCarousel.tsx:24`). Per the ARIA APG, that role description promises slide controls the strip doesn't have. Remove it.
 - **INT-01 (Defect):** no `:active` or pressed state on `.text-link`, `.action-link`, nav links or card links; only the Arc buttons have one (`button.module.css:29-31`). Add, for example, `.action-link:active { transform: translateY(1px); }`.
-- **MOT-01 (Opinion, keep with care):** in full-motion mode the home h2s stay at opacity 0 until they cross the trigger line (`in-view-title.tsx`: 250 ms lead-in plus 650 ms fade). The bottom-of-page fallback and anchor handling from PLAN.md work, and nothing stayed hidden after scrolling. Fast scrollers still see blank heading slots briefly. If you tune it, cut the 250 ms lead-in first.
+- **MOT-01 (Opinion, keep with care):** in full-motion mode the home h2s stay at opacity 0 until they cross the trigger line (`in-view-title.tsx`: 250 ms lead-in plus 650 ms fade). The bottom-of-page fallback and anchor handling from `docs/archive/2026-10-redesign-plan.md` work, and nothing stayed hidden after scrolling. Fast scrollers still see blank heading slots briefly. If you tune it, cut the 250 ms lead-in first.
 - **CODE-01 (Defect):** `!important` is used to beat vendored styles: `Header.module.css:75,94` (`.menu` display) and `ProjectCarousel.module.css:6` (`.arrow` padding). Prefer a `className`-driven variant on the Arc `Button`, or a `:where()`-scoped base in the vendored CSS, so overrides win on order rather than force.
 - **CODE-02 (Opinion):** dark-mode detection is written twice, in `public/theme-init.js` and `hooks/useTheme.ts:11-16`. `ProjectImage.tsx:5-12` creates a new `MutationObserver` for every image subscriber. Share one module-level store (a single observer, notifying a set of listeners), and add a unit test that both theme paths agree (`tests/theme-init.test.mjs` already covers the init script).
 - **PERF-06 (Defect):** `public/.DS_Store`, `public/assets/.DS_Store` and `public/interactive/.DS_Store` are copied into the build and deployed. Delete them and add `.DS_Store` to `.gitignore`.

@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 const config = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
 const headersFor = (source) => config.headers.find((rule) => rule.source === source)?.headers ?? [];
 
-// Pushes to the redesign branch must not deploy on their own (PLAN.md).
+// Pushes to the redesign branch must not deploy on their own (README.md).
 test("automatic deployments stay off for portfolio-redesign", () => {
   assert.equal(config.git?.deploymentEnabled?.["portfolio-redesign"], false);
 });

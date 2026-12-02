@@ -2,6 +2,8 @@
 
 Status: implemented and verified locally on `portfolio-redesign`. Hosted preview and production release remain pending explicit instruction.
 
+> **Archived 2 December 2026.** This is the historical record of the October 2026 redesign; it was `PLAN.md` at the repository root. The follow-ups below supersede the implementation record where they disagree: a project carousel and a triangle cursor were added back after line 10's "replaced the carousel and decorative cursor". The live branch, deploy and merge workflow is now in the root `README.md`.
+
 ## Implementation record — 20 October 2026
 
 The original plan below has been implemented across the homepage and all five project pages. The presentation now uses custom CSS tokens and CSS Modules, Inter typography, spacious project previews, shared project-page components, and light/dark/system themes. Engineering, software projects, and personal interests remain part of the homepage.
