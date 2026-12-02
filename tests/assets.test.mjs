@@ -28,8 +28,10 @@ test("demo videos are compact and have posters", () => {
     assert.ok(size < 4_000_000, `${project}/demo.mp4 is ${size} bytes`);
     assert.ok(statSync(new URL(`public/projects/${project}/demo-poster.webp`, root)).size < 150_000);
     const page = readFileSync(new URL(`src/components/${project === "docksense" ? "DockSensePage" : "TheaterViewPage"}.tsx`, root), "utf8");
-    assert.match(page, /poster=\{demoPosterSrc\}/);
+    assert.match(page, new RegExp(`poster="/projects/${project}/demo-poster\\.webp"`));
   }
+  // ProjectVideo passes the poster through to the <video> (REF-04).
+  assert.match(readFileSync(new URL("src/components/projects/ProjectVideo.tsx", root), "utf8"), /poster=\{poster\}/);
 });
 
 // Project images are WebP so scripts/generate-responsive-images.mjs covers

@@ -2,30 +2,20 @@ import ProjectShell, { ProjectSection, ProjectNotes, ProjectFigure } from "./pro
 import ScreenshotFolder from "./projects/ScreenshotFolder";
 import DockSenseDemo from "./projects/DockSenseDemo";
 import { getProject } from "../data/projects";
-import styles from "./DockSensePage.module.css";
-
-const demoVideoSrc = "/projects/docksense/demo.mp4";
-const demoPosterSrc = "/projects/docksense/demo-poster.webp";
+import ProjectVideo from "./projects/ProjectVideo";
 
 export default function DockSensePage() {
   return (
     <ProjectShell
       project={getProject("docksense")}
       media={
-        <figure className={styles.videoFigure}>
-          {demoVideoSrc ? (
-            <video className={styles.video} src={demoVideoSrc} poster={demoPosterSrc} controls playsInline preload="metadata" aria-label="DockSense docking and undocking demonstration" />
-          ) : (
-            <div className={styles.videoPlaceholder}>
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <rect x="4" y="8" width="24" height="24" rx="4" stroke="currentColor" strokeWidth="1.5" />
-                <path d="m28 16 8-5v18l-8-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-              </svg>
-              <span>Video walkthrough coming soon</span>
-            </div>
-          )}
-          <figcaption>From desk to laptop: watch the Dock hide and the keyboard light up when I unplug, then switch back when I reconnect.</figcaption>
-        </figure>
+        <ProjectVideo
+          spaced
+          src="/projects/docksense/demo.mp4"
+          poster="/projects/docksense/demo-poster.webp"
+          label="DockSense docking and undocking demonstration"
+          caption="From desk to laptop: watch the Dock hide and the keyboard light up when I unplug, then switch back when I reconnect."
+        />
       }
       summary="Unplug my Mac: hide the macOS Dock and light up the keyboard. Plug it back in: show the Dock and turn the keyboard backlight off. I built DockSense to automate that everyday routine."
     >
