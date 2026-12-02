@@ -43,3 +43,50 @@ test("every page has its own preview image", () => {
   for (const page of pages.filter((page) => page !== "index"))
     assert.equal(content(readFileSync(new URL(`${page}.html`, root), "utf8"), "property", "og:image"), `https://hairiljohan.me/social/${page}.jpg`);
 });
+
+// Tags that repeat a value must agree with each other, so a hand edit that
+// misses one copy fails here instead of shipping (REF-03).
+const head = (page) => readFileSync(new URL(`${page}.html`, root), "utf8");
+const canonical = (html) => html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1];
+
+test("repeated head values agree on every page", () => {
+  for (const page of pages) {
+    const html = head(page);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.equal(content(html, "name", "title"), title, `${page}: name="title" matches <title>`);
+    assert.equal(content(html, "name", "twitter:description"), content(html, "property", "og:description"), `${page}: twitter/og description`);
+    assert.equal(content(html, "name", "twitter:image"), content(html, "property", "og:image"), `${page}: twitter/og image`);
+    assert.equal(content(html, "name", "twitter:image:alt"), content(html, "property", "og:image:alt"), `${page}: twitter/og image alt`);
+    assert.equal(content(html, "property", "og:url"), canonical(html), `${page}: og:url matches canonical`);
+    assert.equal(content(html, "name", "twitter:url"), canonical(html), `${page}: twitter:url matches canonical`);
+  }
+});
+
+// Five of a project head's six values come from src/data/projects.ts; only
+// the meta description is written for the page. Renaming a project or editing
+// a cover's alt text must update the head too.
+test("project heads match the project data", async () => {
+  const { PROJECTS } = await import("../src/data/projects.ts");
+  for (const { id, title, category, link, cover, image } of PROJECTS) {
+    const html = head(id);
+    assert.equal(html.match(/<title>([^<]+)<\/title>/)[1], `${title} - Hairil Johan`, `${id}: <title>`);
+    assert.equal(canonical(html), `https://hairiljohan.me${link}`, `${id}: canonical`);
+    assert.equal(content(html, "property", "og:image"), `https://hairiljohan.me/social/${id}.jpg`, `${id}: og:image`);
+    assert.equal(content(html, "property", "og:image:alt"), `${title} (${category}): ${(cover ?? image).alt}`, `${id}: og:image:alt`);
+    assert.match(html, new RegExp(`<script type="module" src="/src/pages/${id}\\.tsx"></script>`), `${id}: entry script`);
+  }
+});
+
+// Everything else in the head (favicons, theme colour, font preload, styles,
+// the pre-paint theme script, image size, card type) is identical on every
+// page, so a shared-head change that misses one entry fails here.
+test("shared head tags are identical on every page", () => {
+  const varying = /rel="canonical"|name="(title|description|twitter:(url|title|description|image|image:alt))"|property="og:(url|title|description|image|image:alt)"|type="module"/;
+  const shared = (page) =>
+    [...head(page).matchAll(/<(meta|link|script)\b[^>]*>/g)]
+      .map(([tag]) => tag.replace(/\s+/g, " "))
+      .filter((tag) => !varying.test(tag));
+  const reference = shared("index");
+  assert.ok(reference.length >= 12, `found ${reference.length} shared tags`);
+  for (const page of pages) assert.deepEqual(shared(page), reference, page);
+});
