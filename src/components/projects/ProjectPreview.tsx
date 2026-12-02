@@ -25,8 +25,11 @@ export default function ProjectPreview({
         <ProjectImage
           image={project.cover ?? project.image}
           alt=""
+          // On phones the featured image is limited by its 16:9 frame's
+          // height, not its width: (frame width × 9/16 − 2 × padding) × 1.6,
+          // where the padding is max(1.25rem, 4vw) (PERF-16).
           sizes={index === 0
-            ? "(max-width: 700px) calc(100vw - 2.5rem), min(72rem, 100vw - 6rem)"
+            ? "(max-width: 500px) calc((100vw - 2.5rem) * 0.9 - 4rem), (max-width: 700px) calc((100vw - 2.5rem) * 0.9 - 12.8vw), min(72rem, 100vw - 6rem)"
             : "(max-width: 700px) 88vw, min(35rem, 50vw)"}
           loading={index === 0 ? "eager" : "lazy"}
           fetchPriority={index === 0 ? "high" : "auto"}

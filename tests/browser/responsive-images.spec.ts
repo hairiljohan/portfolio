@@ -66,3 +66,31 @@ test.describe("project heroes on a 2x desktop", () => {
     }
   });
 });
+
+// The featured image's sizes must match its rendered width on phones, or a 3x
+// phone downloads the original instead of the 800w variant (PERF-16).
+test.describe("featured image sizes on phones", () => {
+  test.use({ deviceScaleFactor: 3 });
+
+  test("sizes matches the rendered width from 360 to 700px", async ({ page }) => {
+    for (const width of [360, 390, 430, 500, 600, 700]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const img = page.locator("#showcase > article img").first();
+      const [rendered, sized] = await img.evaluate((el: HTMLImageElement) => {
+        const media = el.sizes.split(", ").map((part) => part.match(/^(\(.+?\)) (.+)$/));
+        const match = media.find((entry) => entry && matchMedia(entry[1]).matches);
+        const probe = document.createElement("div");
+        probe.style.width = match ? match[2] : "0";
+        document.body.append(probe);
+        const result = [el.getBoundingClientRect().width, probe.getBoundingClientRect().width];
+        probe.remove();
+        return result;
+      });
+      expect(Math.abs(rendered - sized), `${width}px: rendered ${rendered}, sizes ${sized}`).toBeLessThan(2);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect.poll(() => page.locator("#showcase > article img").first().evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-800w\.webp$/);
+  });
+});
