@@ -66,6 +66,7 @@ Asset generators, run by hand when their inputs change:
 ```bash
 curl -sI https://<deployment>/ | grep -iE "^HTTP|content-security-policy|permissions-policy|x-frame-options"
 curl -sI https://<deployment>/nope | head -1                                   # 404, served from 404.html
+curl -sI https://<deployment>/interactive/launch-console/ | head -1            # 200, the demo built by build:demo
 curl -sI https://<deployment>/landingpage | grep -iE "^HTTP|^location"         # 308 → /interactive/launch-console/
 curl -sI https://<deployment>/landingpage/ | grep -iE "^HTTP|^location"        # 308 → /interactive/launch-console/
 curl -sI https://<deployment>/container-update-helper.html | grep -iE "^HTTP|^location"  # 308 → /tabula.html
