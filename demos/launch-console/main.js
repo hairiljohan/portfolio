@@ -1799,9 +1799,6 @@ document.addEventListener("DOMContentLoaded", () => {
     appendStyledLog("[warn] nuclear option armed. stand by.", false);
     startNukeMetronome(250);
 
-    // Immediate beep for T-5 display
-    // playTickBeep();
-
     const countdownEl = cnt;
     const tickInterval = timers.addInterval(
       setInterval(() => {
