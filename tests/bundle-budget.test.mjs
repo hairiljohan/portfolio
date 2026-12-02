@@ -23,3 +23,9 @@ test.after(() => rmSync(outDir, { recursive: true, force: true }));
 test("vendor-react holds the React DOM client renderer", () => {
   assert.ok(chunk("vendor-react").raw > 150_000, `vendor-react is ${chunk("vendor-react").raw} bytes`);
 });
+
+// Motion's imperative animate() stays out of the shared app chunk; the Arc
+// Button loads it on demand (PERF-09).
+test("the shared app chunk stays small", () => {
+  assert.ok(chunk("mountPage").gzip < 30_000, `mountPage is ${chunk("mountPage").gzip} bytes gzipped`);
+});

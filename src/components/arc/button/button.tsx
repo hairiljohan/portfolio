@@ -2,7 +2,7 @@
 
 import { forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode, Ref, RefObject } from "react";
-import { AnimatePresence, animate, m, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
 import type { TargetAndTransition, Variants } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./button.module.css";
@@ -35,6 +35,14 @@ const fadeOut: TargetAndTransition = { opacity: 0, transition: { duration: motio
 /** Scale rides the spring; opacity and blur tween so blur never overshoots below zero. */
 const iconEnter = { ...motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.enter] }, filter: { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.enter] } } as const;
 
+/** animate() loads on first use (or when the browser is idle) rather than with the page; see animate-lazy.ts. */
+let animateModule: Promise<typeof import("./animate-lazy")> | undefined;
+const loadAnimate = () => (animateModule ??= import("./animate-lazy"));
+if (typeof window !== "undefined") {
+  const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 1500));
+  idle(() => void loadAnimate());
+}
+
 /** A key for the label content: text plus element names, so a new label or icon crossfades while prop-only updates stay in place. */
 function labelKey(node: ReactNode): string {
   if (node == null || typeof node === "boolean") return "";
@@ -64,7 +72,7 @@ function useMorphWidth(content: RefObject<HTMLElement | null>, key: string, redu
       const next = entry.contentRect.width;
       if (!next || !measured || reduced || performance.now() > armedUntil.current) { measured = next > 0; width.jump(next || "auto"); delete slot.dataset.morphing; return; }
       slot.dataset.morphing = "";
-      animate(width, next, { ...motionTokens.spring.morph, onComplete: () => { delete slot.dataset.morphing; } });
+      void loadAnimate().then(({ animate }) => animate(width, next, { ...motionTokens.spring.morph, onComplete: () => { delete slot.dataset.morphing; } }));
     });
     observer.observe(node);
     return () => observer.disconnect();

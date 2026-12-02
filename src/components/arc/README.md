@@ -62,3 +62,7 @@ Components use Motion's slim `m` API instead of `motion` so the animation featur
 ## Specificity adaptation
 
 The Button base rule is wrapped in `:where(.button)` (zero specificity) so portfolio class names can change its display, size or padding without `!important`.
+
+## Local modification: lazy `animate()` (PERF-09, 2 December 2026)
+
+`button/button.tsx` no longer imports Motion's `animate` statically. That one import pulled about 55 KB of animation code (19.9 KB gzip) into every page's shared chunk, past `LazyMotion`. `button/animate-lazy.ts` re-exports it, and the button loads it on the first label width morph or when the browser is idle, whichever comes first. When updating from upstream, keep `animate` out of the top-level import and call it through `loadAnimate()`.
