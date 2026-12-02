@@ -1,14 +1,14 @@
 import { StrictMode, type ReactNode } from "react";
 import ReactDOM from "react-dom/client";
 import { LazyMotion } from "motion/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react";
 import { trackInputModality } from "./utils/inputModality";
 
 // Page components stay in their own entry files so Vite can split their code.
 // Titles, descriptions and Open Graph/Twitter tags live in each entry's HTML
 // <head>, the only place crawlers and link unfurlers read them.
 const loadMotionFeatures = () => import("./motion-features").then((module) => module.default);
+// Analytics and Speed Insights wait for the load event, in their own chunk.
+const startAnalytics = () => void import("./analytics").then((module) => module.startAnalytics());
 
 export function mountPage(page: ReactNode) {
   const rootElement = document.getElementById("root");
@@ -17,6 +17,8 @@ export function mountPage(page: ReactNode) {
   }
 
   trackInputModality();
+  if (document.readyState === "complete") startAnalytics();
+  else window.addEventListener("load", startAnalytics, { once: true });
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <StrictMode>
@@ -26,8 +28,6 @@ export function mountPage(page: ReactNode) {
       <LazyMotion features={loadMotionFeatures} strict>
         {page}
       </LazyMotion>
-      <SpeedInsights />
-      <Analytics />
     </StrictMode>,
   );
 }
