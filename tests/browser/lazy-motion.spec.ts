@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { projectCount } from "../routes.ts";
 
 // Motion's animation features load in their own chunk after first paint
 // (PERF-03). The page must be usable before it arrives, and animated
@@ -15,7 +16,7 @@ test("the page works while animation features are still loading", async ({ page 
   await page.getByRole("link", { name: "View projects" }).click();
   await expect(page).toHaveURL(/#showcase$/);
   await page.getByRole("button", { name: "Next projects" }).click();
-  await expect(page.locator("#showcase")).toContainText("1–2 of 6");
+  await expect(page.locator("#showcase")).toContainText(`1–2 of ${projectCount - 1}`);
 
   release();
   const lastWord = page.locator("#introduction span span").last();
