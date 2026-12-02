@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ProjectFolder } from "../beui/project-folder";
 import type { ProjectImage } from "../../types";
 import styles from "./ScreenshotFolder.module.css";
@@ -12,11 +13,16 @@ export default function ScreenshotFolder({
   images: ProjectImage[];
   stacked?: boolean;
 }) {
+  // Closed, the previews are ~90px thumbnails, so ask for the smallest width
+  // variant; the gallery remounts them at full size when it opens (PERF-08).
+  const [expanded, setExpanded] = useState(false);
   return (
     <div className={styles.collection}>
       <ProjectFolder
         title={title}
         stacked={stacked}
+        expanded={expanded}
+        onExpandedChange={setExpanded}
         description="Open gallery"
         itemLabel="image"
         // No aria-label: the previews are aria-hidden, so the accessible name
@@ -28,7 +34,7 @@ export default function ScreenshotFolder({
             <span className={styles.figure} role="figure">
               <ProjectImageView
                 image={image}
-                sizes="(max-width: 700px) 100vw, 60rem"
+                sizes={expanded ? "(max-width: 700px) 100vw, 60rem" : "96px"}
                 loading="lazy"
                 decoding="async"
               />

@@ -29,3 +29,26 @@ test("every srcset candidate exists", async ({ page, request }) => {
     for (const url of new Set(candidates)) expect((await request.get(url)).ok(), url).toBe(true);
   }
 });
+
+// Closed screenshot folders show ~90px thumbnails; they should load the
+// smallest variant, and the open gallery the large one (PERF-08).
+test.describe("screenshot folder thumbnails on a 2x desktop", () => {
+  test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+
+  for (const [route, title] of [["/netswitch.html", "Networks and Tailscale"], ["/logit.html", null]] as const) {
+    test(`thumbnails load the 800w variant and the gallery a larger one on ${route}`, async ({ page }) => {
+      await page.goto(route);
+      const trigger = title
+        ? page.getByRole("button", { name: `${title} 2 images Open gallery`, exact: true })
+        : page.getByRole("button", { name: /Open gallery$/ }).first();
+      await trigger.scrollIntoViewIfNeeded();
+      const thumbnails = trigger.locator("img");
+      expect(await thumbnails.count()).toBeGreaterThan(0);
+      for (const img of await thumbnails.all())
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/-800w\.webp$/);
+      await trigger.click();
+      const first = page.getByRole("dialog").getByRole("img").first();
+      await expect.poll(() => first.evaluate((el: HTMLImageElement) => el.currentSrc)).not.toMatch(/-800w\.webp$/);
+    });
+  }
+});
