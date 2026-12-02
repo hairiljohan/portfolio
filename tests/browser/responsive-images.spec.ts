@@ -59,7 +59,7 @@ test.describe("project heroes on a 2x desktop", () => {
   test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 
   test("load the capped top variant", async ({ page }) => {
-    for (const route of ["/netswitch.html", "/logit.html", "/repowatch.html"]) {
+    for (const route of ["/netswitch.html", "/logit.html", "/tabula.html"]) {
       await page.goto(route);
       const hero = page.locator("main figure img").first();
       await expect.poll(() => hero.evaluate((el: HTMLImageElement) => el.currentSrc), route).toMatch(/-2400w\.webp$/);
