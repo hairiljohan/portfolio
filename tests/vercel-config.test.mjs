@@ -24,3 +24,9 @@ test("hashed build assets are cached as immutable, and nothing else is", () => {
   // public/assets/ would merge unhashed files into that folder.
   assert.equal(existsSync(new URL("public/assets", root)), false, "public/assets/ must not exist");
 });
+
+// Headers live only in vercel.json. A Netlify-style public/_headers is ignored
+// by Vercel, drifts from vercel.json and was served publicly (LEGACY-01).
+test("there is no second headers file", () => {
+  assert.equal(existsSync(new URL("public/_headers", root)), false);
+});

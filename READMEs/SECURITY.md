@@ -47,15 +47,9 @@ Defines trusted sources for content:
 - `base-uri 'self'` - Restrict base tag to same origin
 - `form-action 'self'` - Only allow form submissions to same origin
 
-## Deployment Platform Support
+## Where headers are configured
 
-### Vercel
-
-Headers configured in `vercel.json`
-
-### Other Platforms (Cloudflare Pages, GitHub Pages, etc.)
-
-Generic headers file in `public/_headers`
+Headers are configured only in `vercel.json`. The site deploys to Vercel, which ignores Netlify-style `_headers` files.
 
 ## Testing Security Headers
 
