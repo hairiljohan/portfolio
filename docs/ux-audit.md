@@ -28,7 +28,7 @@ The audit screenshots were kept in a temporary session folder that has since bee
 
 ## Implementation status (1 December 2026)
 
-28 of 29 findings are fully fixed on `portfolio-redesign`, and PERF-03 is partly fixed by choice (see its row). Each change is its own commit, and each passed unit tests, lint, typecheck, the production build and the full Playwright suite in Chromium and WebKit before it was pushed.
+27 of 29 findings are fully fixed on `portfolio-redesign`. PERF-03 is partly fixed by choice, and RESP-01's fix was removed at your request (see their rows). Each change is its own commit, and each passed unit tests, lint, typecheck, the production build and the full Playwright suite in Chromium and WebKit before it was pushed.
 
 A first pass claimed all 29 were fixed. An independent re-check, which re-ran the audit's measurements against the current code, showed that overstated three findings (SYS-01, PERF-01, PERF-04) and that two proposed tests were missing. Those gaps are now closed; where a finding needed a second commit, both are listed. The suite now has 240 browser tests (up from 142) and 16 unit tests.
 
@@ -51,7 +51,7 @@ Re-measured on the production build (slow 4G, 4× CPU, 390 px phone): layout shi
 | IA-01 | `78b7f6b` | `404.html` entry with the site header and navigation; Vite `appType: "mpa"` so dev and preview return 404 for unknown URLs |
 | SEO-01 | `c4a6354` | Static HTML heads are the single metadata source (`name="twitter:*"`); the runtime meta layer was removed |
 | PERF-03 | `259fee9` | **Partly fixed, by choice.** Option (a): `LazyMotion` + `m` takes the shared chunk from 132.5 to 112.6 KB gzip, with features loaded in parallel. Option (b), build-time prerendering, was assessed and deferred. About 12 components render from browser-only state (reduced motion, storage, the theme class). The beUI `TextReveal` hero name would server-render at opacity 0. Dark-theme visitors would download each theme-aware image twice unless `ProjectImage` moves to `<picture>`. That's a multi-hour change with behaviour tradeoffs, for roughly 1 s faster first paint on slow mobile only. Pages still render on the client: first paint is 1.2–1.4 s on slow 4G |
-| RESP-01 | `5eb52c3` | Phone-only "Featured work" row under the hero. Your section order is unchanged, and desktop is unaffected |
+| RESP-01 | `5eb52c3`, reverted | **Not addressed, at your request.** A phone-only "Featured work" row was added under the hero, then removed on 2 December 2026 so the brand strip follows the hero directly on phones. On a 375 px phone the showcase again starts several screens down; the hero's "View projects" button links straight to it |
 | VIS-01 | `1e9979d` | "Selected projects" uses the standard h2 size and intro layout |
 | VIS-02 | `b78c4f3` | `--measure: 68ch` on prose, demo text and captions |
 | VIS-03 | `165944e` | 13 px minimum text size; the 12 px token was removed |

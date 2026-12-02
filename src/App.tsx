@@ -3,7 +3,6 @@ import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/Hero";
 import BrandCarousel from "./components/BrandCarousel";
-import FeaturedWork from "./components/projects/FeaturedWork";
 import ProjectPreview from "./components/projects/ProjectPreview";
 import ProjectCarousel from "./components/projects/ProjectCarousel";
 import { PROJECTS } from "./data/projects";
@@ -39,7 +38,6 @@ export default function App() {
       <Header home />
       <main id="main">
         <Hero />
-        <FeaturedWork />
         <BrandCarousel />
         <section
           id="about"
