@@ -383,13 +383,6 @@
     display: block;
   }
 
-  .guard-label-sub {
-    font-size: 9px;
-    opacity: 0.6;
-    letter-spacing: 0.08em;
-    margin-block-start: 2px;
-  }
-
   /* OPEN state - flip the cover fully up, 180 degrees */
   .guard-cover.open {
     /* Flip 180° and offset to show hinge separation */

@@ -203,20 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /**
-   * Debounces a function to limit how often it can be called
-   * @param {Function} func - Function to debounce
-   * @param {number} wait - Wait time in milliseconds
-   * @returns {Function} - Debounced function
-   */
-  function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), wait);
-    };
-  }
-
-  /**
    * Helper function to safely update element text content
    * @param {HTMLElement|null} element - The element to update
    * @param {string} content - The text content to set
@@ -1067,67 +1053,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /**
-   * Plays a nuke countdown alarm; schedules beeps only after the
-   * AudioContext is running so they align with the visible countdown.
-   */
-  function playNukeAlarm() {
-    ensureAudioReady()
-      .then((ctx) => {
-        const base = ctx.currentTime;
-        const total = Math.max(0, CONFIG.timing.nukeDuration - 0.05);
-
-        function beepBurst(startOffset) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = "square";
-          o.frequency.value = 880;
-          o.connect(g);
-          g.connect(ctx.destination);
-
-          g.gain.setValueAtTime(0.0001, base + startOffset);
-          g.gain.linearRampToValueAtTime(0.25, base + startOffset + 0.01);
-          g.gain.exponentialRampToValueAtTime(
-            0.0001,
-            base + startOffset + 0.12,
-          );
-
-          o.start(base + startOffset);
-          o.stop(base + startOffset + 0.15);
-        }
-
-        // schedule short beeps throughout the visible countdown
-        for (let off = 0; off < total; off += 0.25) {
-          beepBurst(off);
-        }
-      })
-      .catch((e) => {
-        console.warn("Audio init error for nuke alarm:", e);
-      });
-  }
-
-  /**
-   * Immediate short beep for each visible countdown tick.
-   */
-  function playTickBeep() {
-    ensureAudioReady()
-      .then((ctx) => {
-        const t = ctx.currentTime;
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = "square";
-        o.frequency.value = 880;
-        o.connect(g);
-        g.connect(ctx.destination);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.2, t + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
-        o.start(t);
-        o.stop(t + 0.12);
-      })
-      .catch(() => {});
-  }
-
-  /**
    * Plays a BSOD crash tone
    */
   const playCrashTone = safeAudio(() => {
@@ -1287,34 +1212,6 @@ document.addEventListener("DOMContentLoaded", () => {
       barEl?.classList.contains(BAR_STATES.INSTABILITY) ||
       barEl?.classList.contains(BAR_STATES.MELTDOWN)
     );
-  }
-
-  /**
-   * Sets the bar state/color
-   * @param {HTMLElement} barEl - Bar element
-   * @param {string} state - State class name
-   */
-  function setBarState(barEl, state) {
-    if (isBarLocked(barEl)) return;
-    // force green for initial boot for the three bars
-    if (
-      initialBoot &&
-      (barEl === statusCards.cpu.bar ||
-        barEl === statusCards.mem.bar ||
-        barEl === statusCards.temp.bar)
-    ) {
-      barEl?.classList.remove(
-        BAR_STATES.OK,
-        BAR_STATES.WARN,
-        BAR_STATES.FAIL,
-        BAR_STATES.MELTDOWN,
-        BAR_STATES.INSTABILITY,
-      );
-      barEl?.classList.add(BAR_STATES.OK);
-      return;
-    }
-    barEl?.classList.remove(BAR_STATES.OK, BAR_STATES.WARN, BAR_STATES.FAIL);
-    barEl?.classList.add(state);
   }
 
   /**
