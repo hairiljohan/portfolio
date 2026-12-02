@@ -56,9 +56,13 @@ export default function BrandCarousel() {
                     alt={name}
                     width={width}
                     className={mono ? styles.monochrome : darkMask ? styles.codex : darkFile ? styles.lightOnly : undefined}
+                    // The theme-only pair is hidden with display: none in the
+                    // other theme; lazy images that aren't rendered never
+                    // download (PERF-15).
+                    loading={darkFile ? "lazy" : undefined}
                   />
                   {darkFile && (
-                    <img className={styles.darkOnly} src={`/brands/${darkFile}`} alt={name} width={width} />
+                    <img className={styles.darkOnly} src={`/brands/${darkFile}`} alt={name} width={width} loading="lazy" />
                   )}
                 </li>
               ))}

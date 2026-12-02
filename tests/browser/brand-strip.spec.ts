@@ -50,3 +50,17 @@ test("the logo strip is not announced as a carousel", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("section[aria-labelledby='brands-title']")).not.toHaveAttribute("aria-roledescription");
 });
+
+// Each theme downloads only its own Amazon logo (PERF-15).
+for (const [colorScheme, hidden] of [["light", "amazon-dark.svg"], ["dark", "amazon.png"]] as const) {
+  test(`the ${colorScheme} theme doesn't download the hidden ${hidden}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    const requested: string[] = [];
+    page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+    await page.goto("/");
+    await page.getByRole("group", { name: "Brand logos" }).scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+    expect(requested).toContain(`/brands/${hidden === "amazon.png" ? "amazon-dark.svg" : "amazon.png"}`);
+    expect(requested).not.toContain(`/brands/${hidden}`);
+  });
+}

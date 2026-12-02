@@ -85,3 +85,16 @@ test("each wide screenshot's largest srcset candidate is under 100 KB", () => {
     assert.ok(size < 100_000, `${largest} is ${size} bytes`);
   }
 });
+
+// Brand logos are shown 26-130px wide; raster files stay within 3x that, so
+// phones don't download 400px icons for a 40px slot (PERF-15).
+test("raster brand logos are at most 3x their display width", () => {
+  const carousel = readFileSync(new URL("src/components/BrandCarousel.tsx", root), "utf8");
+  const brands = [...carousel.matchAll(/file: "([^"]+\.png)", width: (\d+)/g)];
+  assert.ok(brands.length >= 3);
+  for (const [, file, width] of brands) {
+    const png = readFileSync(new URL(`public/brands/${file}`, root));
+    const natural = png.readUInt32BE(16); // IHDR width
+    assert.ok(natural <= 3 * Number(width), `${file} is ${natural}px for a ${width}px slot`);
+  }
+});
