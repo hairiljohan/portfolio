@@ -1,6 +1,6 @@
 # Portfolio restructure audit: duplication, layout, unused code and unused files
 
-Date: 3 December 2026 · Branch: `portfolio-redesign` · Audited at `2f74c9d` · Status: proposed, nothing implemented yet.
+Date: 3 December 2026 · Branch: `portfolio-redesign` · Audited at `2f74c9d` · Status: all 3 findings implemented (see Implementation status).
 
 **Scope:** what `docs/code-audit.md` (audited at `578ffe0`) missed, plus everything that changed in the 43 commits since (`git log 578ffe0..HEAD`, 106 files in `git diff --stat 578ffe0`). It covers restructuring (duplication across the project pages, folder layout, unused exports, CSS, tokens and dependencies, bundle effects) and unused files (every tracked file). Out of scope: `dist/`, `node_modules/`, local tooling (`.agents/`, `.claude/`, `.superpowers/`, `skills-lock.json`), copy, content, visual design, and the vendored `src/components/arc/` and `src/components/beui/` code that the code audit chose to keep.
 
@@ -10,6 +10,35 @@ Date: 3 December 2026 · Branch: `portfolio-redesign` · Audited at `2f74c9d` ·
 - **Data-driving the pages from `projects.ts`.** Still true: see "What was checked and is fine".
 - **Moving `*Page.tsx` into a subfolder.** The brief's example. It would touch 28 relative imports in the 7 page components and NotFoundPage plus 8 entry imports, and nothing depends on it. The code audit's ~38-edit estimate holds, so this stays rejected.
 - The "Kept despite looking legacy" list and section 5 ("Vendored code: unused but kept").
+
+## Implementation status (3 December 2026)
+
+All 3 findings are implemented on `portfolio-redesign`, each in its own commit with its ID. Nothing was pushed, merged or deployed. Before each commit, `npm test`, `npm run lint`, `npm run typecheck` and `npm run build` passed. After the batch, `npm run test:prod` and the full `npm run test:browser` ran (results below).
+
+| ID | Commit | Outcome |
+| --- | --- | --- |
+| RS-01 | `8e3d9fd` | `vite.config.ts` builds every root `*.html` file. Lines: `vite.config.ts` +8/−11, `site-structure.test.mjs` +5/−15, `bundle-budget.test.mjs` `main` → `index`. The build emits the same 9 pages and 187 files, every chunk keeps its byte size, and the shared chunks keep their hashes (`mountPage-iyptvUPh`, `vendor-react-BVLNjmx3`). "Adding a project" step 3 lost the `vite.config.ts` edit |
+| RS-02 | `ebd4787` | README steps 2 and 4 now cover the hero preload, and the closing sentence says only `npm run test:browser` checks it |
+| UNUSED-01 | `9f01de3` | `READMEs/` (holding only `PUSH.md`) was moved to the macOS Trash rather than deleted, so it can still be restored from there. The commit removes its 3 `.gitignore` lines (comment, rule, blank line) |
+
+### Before and after
+
+| Measure | Before (`2f74c9d`) | After (`9f01de3`) |
+| --- | --: | --: |
+| Shared app chunk (`mountPage`) | 71.58 KB / 26.27 KB gz | 71.58 KB / 26.27 KB gz (same hash) |
+| React runtime (`vendor-react`) | 222.38 KB / 68.95 KB gz | 222.38 KB / 68.95 KB gz (same hash) |
+| Home entry | `main` 23.92 KB / 8.95 KB gz | `index` 23.92 KB / 8.95 KB gz |
+| Build output | 187 files, 9 HTML pages | 187 files, 9 HTML pages |
+| Manual edits to add a project | 5 listed steps, incl. a `vite.config.ts` input; the hero preload unlisted | 5 listed steps, no `vite.config.ts` edit; the hero preload listed |
+| Code and test lines (`vite.config.ts`, `site-structure.test.mjs`) | 92 | 79 (−13) |
+| Unit tests | 41 | 40: the "every root HTML file is a Vite build input" test is gone, since the config now guarantees it |
+| Browser tests | 278 (the code audit's last count) | 278/278 on the second full run; 40/40 production-build smoke tests |
+
+**Browser-suite flakes:** the first full run after the batch had 276/278 pass. Both failures were in Chromium:
+- `project-carousel.spec.ts:51`, the carousel timing test the code audit already lists as flaky under CPU load;
+- `responsive-images.spec.ts:75`, which compares the rendered width with `sizes` while resizing from 360 to 700 px.
+
+Each passed 5/5 alone, and the whole suite passed 278/278 on a second run. Neither touches anything these commits changed: Playwright runs on the dev server, which doesn't read `rollupOptions.input`.
 
 ## How this was checked
 
@@ -190,5 +219,5 @@ Lines removed, not files: `vite.config.ts` input list and the `site-structure.te
 
 ## 5. Not verified
 
-- `npm run test:browser` and `npm run test:prod` at `2f74c9d`. The code audit's last batch ran them, and nothing has changed since.
+- `npm run test:browser` and `npm run test:prod` at `2f74c9d`, before any change. Both ran after the batch (see Implementation status).
 - RS-01 on a Vercel deployment. Vercel runs the same `npm run build`, so it should emit the same files, but this branch doesn't auto-deploy.
