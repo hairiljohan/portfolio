@@ -220,4 +220,4 @@ Lines removed, not files: `vite.config.ts` input list and the `site-structure.te
 ## 5. Not verified
 
 - `npm run test:browser` and `npm run test:prod` at `2f74c9d`, before any change. Both ran after the batch (see Implementation status).
-- RS-01 on a Vercel deployment. Vercel runs the same `npm run build`, so it should emit the same files, but this branch doesn't auto-deploy.
+- ~~RS-01 on a Vercel deployment.~~ Confirmed on 3 December 2026: a manual preview of `29e9f2d` built the 9 pages with the same chunk hashes as the local build (`index-CqP1DDZk`, `mountPage-iyptvUPh`, `vendor-react-BVLNjmx3`), and every page returned 200. See the code audit's "Not verified" for the full post-deploy checks.
