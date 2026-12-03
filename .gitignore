@@ -64,9 +64,6 @@ Desktop.ini
 # TypeScript
 *.tsbuildinfo
 
-# Instructions
-READMEs/PUSH.md
-
 # Local assistant tooling (not part of the site)
 /.agents/
 /.claude/
