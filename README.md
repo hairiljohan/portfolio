@@ -45,12 +45,12 @@ Asset generators, run by hand when their inputs change:
 ## Adding a project
 
 1. Add it to `src/data/projects.ts`.
-2. Create `<id>.html` (copy a project head and update the values `tests/meta.test.mjs` checks), `src/pages/<id>.tsx` and its page component.
+2. Create `<id>.html` (copy a project head and update the values `tests/meta.test.mjs` checks; its hero preload still points at the copied project until step 4), `src/pages/<id>.tsx` and its page component.
 3. Add the URL to `public/sitemap.xml`.
-4. Add its images under `public/projects/<id>/`, then run the responsive-image and social-card generators.
+4. Add its images under `public/projects/<id>/`, then run the responsive-image and social-card generators. Then point the hero preload in `<id>.html` at the new hero: copy the hero `<img>`'s `srcset` and `sizes`, keep one preload per theme only if the hero has a dark variant, and use the poster for a video hero.
 5. Add `tests/browser/<id>.spec.ts`.
 
-`npm test` fails if the HTML entry, sitemap URL, page file or social card is missing, and the shared test page list follows `projects.ts` automatically.
+`npm test` fails if the HTML entry, sitemap URL, page file or social card is missing, and the shared test page list follows `projects.ts` automatically. The hero preload is checked only by `npm run test:browser` (`hero-preload.spec.ts`).
 
 ## Deploying
 
