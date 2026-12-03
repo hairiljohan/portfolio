@@ -1,14 +1,22 @@
 {
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
+  "git": {
+    "deploymentEnabled": {
+      "portfolio-redesign": false
     }
-  ],
+  },
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -21,16 +29,12 @@
           "value": "nosniff"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=()"
         },
         {
           "key": "Strict-Transport-Security",
@@ -38,20 +42,25 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         }
       ]
     }
   ],
   "redirects": [
     {
-      "source": "/landingpage/:path*",
-      "destination": "/legacy/landingpage/:path*",
+      "source": "/container-update-helper.html",
+      "destination": "/tabula.html",
       "permanent": true
     },
     {
-      "source": "/network%20checker/:path*",
-      "destination": "/assets/network-checker/:path*",
+      "source": "/landingpage/",
+      "destination": "/interactive/launch-console/",
+      "permanent": true
+    },
+    {
+      "source": "/landingpage/:path*",
+      "destination": "/interactive/launch-console/:path*",
       "permanent": true
     }
   ]

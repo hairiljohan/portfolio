@@ -1,0 +1,98 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-background);
+}
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.logo span {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: var(--color-accent);
+  mask: url("/paper-plane.svg?v=paper-plane") center / contain no-repeat;
+}
+.logoFlight {
+  animation: paper-plane-flight var(--duration-flight) ease-in-out;
+}
+@keyframes paper-plane-flight {
+  0% { transform: none; opacity: 1; }
+  15% { transform: translate(-2px, 2px) rotate(-10deg); opacity: 1; }
+  48% { transform: translate(44px, -48px) rotate(8deg) scale(0.75); opacity: 0; }
+  49% { transform: translate(-8px, 8px) rotate(-8deg) scale(0.86); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logoFlight { animation: none; }
+}
+@media (forced-colors: active) {
+  .logo span { background: LinkText; forced-color-adjust: none; }
+}
+.controls,
+.nav {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  gap: var(--space-9);
+}
+.nav {
+  gap: var(--space-9);
+}
+.navLinks {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-9);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.navLinks li + li {
+  margin: 0;
+}
+.nav a {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-block: var(--space-3);
+}
+.nav a:hover {
+  color: var(--color-text);
+}
+.menu {
+  display: none;
+}
+
+.mobileLinks { list-style: none; padding: var(--space-3) 0; margin: 0; }
+.mobileLinks li + li { margin: 0; }
+.mobileLinks a {
+  display: block;
+  padding: var(--space-4) 0;
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+.mobileLinks a:hover { color: var(--color-accent); }
+.nav a:active, .mobileLinks a:active { opacity: 0.7; }
+.mobileTheme { margin-top: var(--space-2); border-top: 1px solid var(--color-border); padding-top: var(--space-6); }
+.mobileTheme p { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-4); }
+@media (max-width: 700px) {
+  /* Compact sticky header on phones: more room for content, still fits 44px targets. */
+  .inner { min-height: 64px; }
+  .controls { gap: var(--space-2); }
+  .menu { display: inline-flex; min-height: 44px; }
+  .nav, .desktopTheme { display: none; }
+}

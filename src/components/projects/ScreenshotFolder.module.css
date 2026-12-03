@@ -1,0 +1,24 @@
+.collection {
+  padding-top: var(--space-4);
+  margin-block: var(--space-4) var(--space-8);
+}
+.figure {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: var(--folder-image-height, 100%);
+  max-height: var(--folder-image-max-height, none);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+.caption {
+  display: var(--folder-caption-display, none);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}

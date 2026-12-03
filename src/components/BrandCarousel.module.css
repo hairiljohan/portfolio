@@ -1,0 +1,102 @@
+.carousel {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.toggle {
+  width: 44px;
+  padding: 0;
+  color: var(--color-text-muted);
+}
+.heading {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: 2.5rem;
+  font-size: var(--text-ui);
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--color-text-muted);
+}
+/* Emphasis without an underline: underlined text reads as a link. */
+.emphasis {
+  color: var(--color-text);
+  font-weight: 500;
+}
+.viewport {
+  overflow: clip;
+  margin-top: var(--space-3);
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: travel var(--duration-marquee) linear infinite;
+}
+@keyframes travel {
+  to { transform: translateX(-50%); }
+}
+.track ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.track li {
+  display: grid;
+  place-items: center;
+  padding-inline: calc(clamp(1.125rem, 2vw, 1.75rem) + 0.875rem);
+  height: 4rem;
+  margin: 0;
+}
+.track img {
+  height: auto;
+  filter: invert(var(--brand-invert, 0));
+}
+:global(.dark) .monochrome {
+  --brand-invert: 1;
+}
+:global(.dark) .track li img.codex {
+  mask: url("/brands/codex.png") center / contain no-repeat luminance;
+  filter: brightness(0) invert(1);
+}
+.track .darkOnly,
+:global(.dark) .lightOnly {
+  display: none;
+}
+:global(.dark) .darkOnly {
+  display: block;
+}
+.track[data-paused] {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (pointer: fine) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+  .track li img {
+    filter: grayscale(1) invert(var(--brand-invert, 0));
+    opacity: 0.62;
+    transition: filter var(--duration-fast), opacity var(--duration-fast);
+  }
+  .track li:hover img {
+    filter: invert(var(--brand-invert, 0));
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track ul[aria-hidden="true"] {
+    display: none;
+  }
+  .viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .track {
+    animation: none;
+  }
+}

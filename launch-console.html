@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,59 +27,61 @@
     />
     <meta
       property="og:image"
-      content="https://hairiljohan.me/social-card.png"
+      content="https://hairiljohan.me/social/launch-console.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Preview of Hairil Johan's portfolio showcasing projects and specialties"
+      content="Launch Console (Prototype): Launch Console with system monitors, a terminal and command controls"
     />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
-      property="twitter:url"
+      name="twitter:url"
       content="https://hairiljohan.me/launch-console.html"
     />
-    <meta property="twitter:title" content="Launch Console - Hairil Johan" />
+    <meta name="twitter:title" content="Launch Console - Hairil Johan" />
     <meta
-      property="twitter:description"
+      name="twitter:description"
       content="A playful systems-inspired launch console built after experimenting with local AI models. Interactive prototype with system states and effects."
     />
     <meta
-      property="twitter:image"
-      content="https://hairiljohan.me/social-card.png"
+      name="twitter:image"
+      content="https://hairiljohan.me/social/launch-console.jpg"
     />
     <meta
-      property="twitter:image:alt"
-      content="Preview of Hairil Johan's portfolio showcasing projects and specialties"
+      name="twitter:image:alt"
+      content="Launch Console (Prototype): Launch Console with system monitors, a terminal and command controls"
     />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=paper-plane" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=paper-plane" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=paper-plane" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=paper-plane" />
 
     <!-- Theme -->
     <meta
       name="theme-color"
-      content="#F9F4EF"
+      content="#fafaf9"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#1A1A1A"
+      content="#111312"
       media="(prefers-color-scheme: dark)"
     />
 
+    <!-- Start the body font with the CSS rather than after it (less FOUT). -->
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" crossorigin />
+    <!-- Fetch the hero image with the HTML instead of after the JavaScript renders it (PERF-13). -->
+    <link rel="preload" as="image" imagesrcset="/projects/launch-console-800w.webp 800w, /projects/launch-console.webp 1440w" imagesizes="(max-width: 700px) calc(100vw - 2.5rem), min(66rem, 100vw - 6rem)" fetchpriority="high" />
     <link rel="stylesheet" href="/src/index.css" />
     <script src="/theme-init.js"></script>
   </head>
-  <body
-    class="bg-cream text-charcoal dark:bg-charcoal dark:text-cream antialiased overflow-x-hidden selection:bg-accent-orange selection:text-white transition-colors duration-300"
-  >
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/pages/launch-console.tsx"></script>
   </body>

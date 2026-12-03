@@ -1,29 +1,26 @@
-import { LucideIcon } from "lucide-react";
-
 export interface Skill {
   title: string;
   description: string;
-  icon: LucideIcon;
-  color: string;
 }
-
 export interface Hobby {
   name: string;
   description: string;
-  icon: LucideIcon;
 }
-
+export interface ProjectImage {
+  src: string;
+  dark?: { src: string; width: number; height: number };
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
 export interface Project {
   id: string;
   title: string;
   category: string;
-  icon: LucideIcon;
   link: string;
-  description?: string;
-  comingSoon?: boolean;
-}
-
-export interface NavItem {
-  label: string;
-  href: string;
+  description: string;
+  tags: string[];
+  image: ProjectImage;
+  cover?: ProjectImage;
 }

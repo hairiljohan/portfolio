@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#1A1A1A" rx="24"/>
-  <text x="64" y="88" font-family="Playfair Display, serif" font-size="64" font-weight="bold" fill="#F9F4EF" text-anchor="middle">HJ</text>
-  <circle cx="108" cy="88" r="6" fill="#EA580C"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #fafaf9; }
+    .plane { fill: #073769; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #111312; }
+      .plane { fill: #c5006a; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <g class="plane"><path d="M9 27 55 9 27 34Z M30 37 55 9 37 55Z"/></g>
 </svg>
