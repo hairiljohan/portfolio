@@ -32,5 +32,5 @@ test("the shared app chunk stays small", () => {
 
 // The carousel tooltip (Radix + floating-ui) loads after first paint (PERF-10).
 test("the home page entry stays small", () => {
-  assert.ok(chunk("main").gzip < 12_000, `main is ${chunk("main").gzip} bytes gzipped`);
+  assert.ok(chunk("index").gzip < 12_000, `index is ${chunk("index").gzip} bytes gzipped`);
 });

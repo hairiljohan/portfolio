@@ -1,3 +1,4 @@
+import { readdirSync } from "fs";
 import path from "path";
 import { stripDsStore } from "./scripts/strip-ds-store.mjs";
 import { defineConfig } from "vite";
@@ -33,17 +34,13 @@ export default defineConfig(() => {
     build: {
       target: "es2020",
       rollupOptions: {
-        input: {
-          main: path.resolve(__dirname, "index.html"),
-          launchConsole: path.resolve(__dirname, "launch-console.html"),
-          dockSense: path.resolve(__dirname, "docksense.html"),
-          repoWatch: path.resolve(__dirname, "repowatch.html"),
-          logit: path.resolve(__dirname, "logit.html"),
-          tabula: path.resolve(__dirname, "tabula.html"),
-          theaterView: path.resolve(__dirname, "theaterview.html"),
-          netSwitch: path.resolve(__dirname, "netswitch.html"),
-          notFound: path.resolve(__dirname, "404.html"),
-        },
+        // Every root HTML file is a page, so a new one can't be left out of
+        // the build (the dev server would serve it; production would 404).
+        input: Object.fromEntries(
+          readdirSync(__dirname)
+            .filter((file) => file.endsWith(".html"))
+            .map((file) => [path.basename(file, ".html"), path.resolve(__dirname, file)]),
+        ),
         output: {
           manualChunks: {
             // The whole React runtime, including the client renderer, so its

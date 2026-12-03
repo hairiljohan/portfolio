@@ -25,7 +25,7 @@ Asset generators, run by hand when their inputs change:
 
 ## Project structure
 
-- Root HTML files: one Vite entry per page. Each page's title, description and social preview tags live in its HTML head, the only place crawlers read them. Project heads also preload their hero image.
+- Root HTML files: one page each; `vite.config.ts` builds every `*.html` at the root. Each page's title, description and social preview tags live in its HTML head, the only place crawlers read them. Project heads also preload their hero image.
 - `src/`: React and TypeScript source with CSS Modules.
   - `pages/`: small entry files that mount each page through `mountPage.tsx`.
   - `mountPage.tsx`: shared mounting, lazy Motion features (`motion-features.ts`) and deferred analytics (`analytics.ts`).
@@ -46,11 +46,11 @@ Asset generators, run by hand when their inputs change:
 
 1. Add it to `src/data/projects.ts`.
 2. Create `<id>.html` (copy a project head and update the values `tests/meta.test.mjs` checks), `src/pages/<id>.tsx` and its page component.
-3. Add the entry to `vite.config.ts` and the URL to `public/sitemap.xml`.
+3. Add the URL to `public/sitemap.xml`.
 4. Add its images under `public/projects/<id>/`, then run the responsive-image and social-card generators.
 5. Add `tests/browser/<id>.spec.ts`.
 
-`npm test` fails if the HTML entry, build input, sitemap URL, page file or social card is missing, and the shared test page list follows `projects.ts` automatically.
+`npm test` fails if the HTML entry, sitemap URL, page file or social card is missing, and the shared test page list follows `projects.ts` automatically.
 
 ## Deploying
 
