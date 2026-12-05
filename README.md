@@ -54,8 +54,8 @@ Asset generators, run by hand when their inputs change:
 
 ## Deploying
 
-- Work and commit on `portfolio-redesign`. `main` is the Vercel production branch; don't commit redesign work directly to it.
-- Automatic Git deployments are off for `portfolio-redesign` (`git.deploymentEnabled` in `vercel.json`; a unit test keeps it that way), so pushing this branch doesn't deploy. Request a manual preview deployment when an online preview is wanted.
+- Work and commit on `staging`. `main` is the Vercel production branch; merge tested changes into it.
+- Automatic Git deployments are off for `staging` (`git.deploymentEnabled` in `vercel.json`; a unit test keeps it that way), so pushing this branch doesn't deploy. Request a manual preview deployment when an online preview is wanted.
 - Merge into `main` only when a release is explicitly requested; the merge triggers the production deployment.
 - **Merge with "Create a merge commit"**, not "Squash and merge" or "Rebase and merge", to keep the individual commits.
 

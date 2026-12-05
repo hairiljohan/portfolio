@@ -10,8 +10,8 @@ const config = JSON.parse(readFileSync(new URL("vercel.json", root), "utf8"));
 const headersFor = (source) => config.headers.find((rule) => rule.source === source)?.headers ?? [];
 
 // Pushes to the redesign branch must not deploy on their own (README.md).
-test("automatic deployments stay off for portfolio-redesign", () => {
-  assert.equal(config.git?.deploymentEnabled?.["portfolio-redesign"], false);
+test("automatic deployments stay off for staging", () => {
+  assert.equal(config.git?.deploymentEnabled?.["staging"], false);
 });
 
 // Vite content-hashes everything it writes to /assets/, so those files can be
